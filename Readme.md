@@ -21,7 +21,6 @@ npm run seed:super-admin   # Creates the one Super Admin (already seeded)
 npm start
 
 
-
 URL	Purpose
 http://localhost:3000/
 Public church website
