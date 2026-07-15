@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pentecostal Faith Ministries · Admin Login</title>
+    <!-- Bootstrap 5 + Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family:
+          "Inter",
+          -apple-system,
+          system-ui,
+          sans-serif;
+        padding: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          #e8f0fe 0%,
+          #f0f7ff 50%,
+          #e8f0fe 100%
+        );
+        position: relative;
+      }
+
+      /* Subtle background pattern */
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 20% 50%,
+            rgba(66, 133, 244, 0.05) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 50%,
+            rgba(66, 133, 244, 0.05) 0%,
+            transparent 50%
+          );
+        pointer-events: none;
+      }
+
+      .login-wrapper {
+        max-width: 440px;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 3rem 2.5rem 2.5rem;
+        box-shadow:
+          0 20px 60px -20px rgba(66, 133, 244, 0.15),
+          0 0 0 1px rgba(66, 133, 244, 0.05) inset;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .login-wrapper:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 30px 80px -20px rgba(66, 133, 244, 0.2),
+          0 0 0 1px rgba(66, 133, 244, 0.08) inset;
+      }
+
+      .brand-section {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .brand-mark {
+        width: 92px;
+        height: 92px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 30% 28%,
+          rgba(255, 255, 255, 0.95),
+          rgba(255, 255, 255, 0.6) 35%,
+          rgba(66, 133, 244, 0.18) 100%
+        );
+        box-shadow:
+          0 14px 34px -12px rgba(26, 115, 232, 0.4),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+        overflow: hidden;
+        position: relative;
+        display: grid;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .brand-mark-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 2rem;
+        background: linear-gradient(135deg, #4285f4, #1a73e8);
+      }
+
+      .church-name {
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+        font-style: italic;
+        font-size: 1.9rem;
+        line-height: 1.2;
+        color: #1a2332;
+        letter-spacing: -0.5px;
+      }
+
+      .church-name span {
+        color: #4285f4;
+      }
+
+      .church-sub {
+        font-size: 0.75rem;
+        color: #6b7a8f;
+        font-weight: 400;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-top: 0.15rem;
+      }
+
+      .welcome-text {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .welcome-text h5 {
+        font-weight: 600;
+        color: #1a2332;
+        font-size: 1.1rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .welcome-text p {
+        color: #6b7a8f;
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      .form-control {
+        border-radius: 12px;
+        padding: 0.8rem 1.2rem;
+        border: 1.5px solid #e8edf4;
+        background: #f8faff;
+        color: #1a2332;
+        font-size: 0.95rem;
+        font-weight: 450;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: "Inter", sans-serif;
+      }
+
+      .form-control:focus {
+        border-color: #4285f4;
+        box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.08);
+        background: #ffffff;
+      }
+
+      .form-control::placeholder {
+        color: #9aa9b9;
+        font-weight: 400;
+      }
+
+      .form-label {
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: #3a4a5a;
+        margin-bottom: 0.4rem;
+      }
+
+      .input-group {
+        border-radius: 12px;
+        border: 1.5px solid #e8edf4;
+        background: #f8faff;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+      }
+
+      .input-group:focus-within {
+        border-color: #4285f4;
+        box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.08);
+        background: #ffffff;
+      }
+
+      .input-group .form-control {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        padding-left: 0.5rem;
+      }
+
+      .input-group .form-control:focus {
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .input-group-text {
+        background: transparent;
+        border: none;
+        color: #6b7a8f;
+        padding-left: 1rem;
+        padding-right: 0.2rem;
+        font-size: 1.1rem;
+      }
+
+      .btn-login {
+        background: linear-gradient(135deg, #4285f4 0%, #1a73e8 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 0.9rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #ffffff;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px -4px rgba(66, 133, 244, 0.3);
+        letter-spacing: 0.3px;
+      }
+
+      .btn-login::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .btn-login:hover::before {
+        left: 100%;
+      }
+
+      .btn-login:hover {
+        transform: scale(1.03) translateY(-2px);
+        box-shadow: 0 8px 32px -6px rgba(66, 133, 244, 0.4);
+        color: #ffffff;
+      }
+
+      .btn-login:active {
+        transform: scale(0.92) !important;
+        transition-duration: 0.08s;
+        box-shadow: 0 2px 8px -2px rgba(66, 133, 244, 0.3);
+      }
+
+      .btn-login:disabled {
+        opacity: 0.7;
+        transform: none !important;
+        cursor: not-allowed;
+      }
+
+      .reset-link {
+        color: #6b7a8f;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-bottom: 1.5px solid transparent;
+      }
+
+      .reset-link:hover {
+        color: #4285f4;
+        border-bottom-color: #4285f4;
+        transform: translateX(2px);
+      }
+
+      .feedback {
+        font-size: 0.9rem;
+        padding: 0.6rem 0;
+        text-align: center;
+      }
+
+      .feedback.text-success {
+        color: #34a853 !important;
+      }
+
+      .feedback.text-danger {
+        color: #ea4335 !important;
+      }
+
+      .feedback.text-secondary {
+        color: #6b7a8f !important;
+      }
+
+      @media (max-width: 480px) {
+        .login-wrapper {
+          padding: 2rem 1.5rem;
+          border-radius: 24px;
+        }
+
+        .church-name {
+          font-size: 1.5rem;
+        }
+
+        .brand-mark {
+          width: 76px;
+          height: 76px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-wrapper" aria-labelledby="brand-title">
+      <section class="brand-section">
+        <div class="brand-mark" id="brandMark">
+          <img
+            id="churchLogo"
+            src="church-logo.png"
+            alt="Pentecostal Faith Ministries church logo"
+            onerror="
+              this.style.display = 'none';
+              document.getElementById('brandFallback').style.display = 'flex';
+            "
+          />
+          <div
+            class="brand-mark-fallback"
+            id="brandFallback"
+            style="display: none"
+          >
+            <i class="bi bi-cross"></i>
+          </div>
+        </div>
+        <div class="church-name" id="brand-title">
+          Pentecostal <span>Faith</span>
+        </div>
+        <div class="church-sub">Ministries</div>
+      </section>
+
+      <section class="welcome-text">
+        <h5>Welcome back</h5>
+        <p>Sign in with your admin email and password</p>
+      </section>
+
+      <form id="loginForm" novalidate>
+        <input type="hidden" name="_csrf" value="csrf_pfm_2026" />
+
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input
+              id="email"
+              type="email"
+              class="form-control"
+              placeholder="Enter your email address"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input
+              id="password"
+              type="password"
+              class="form-control"
+              placeholder="Enter your password"
+              required
+            />
+            <button
+              id="togglePassword"
+              class="input-group-text"
+              type="button"
+              aria-label="Show password"
+              style="cursor: pointer; padding-right: 1rem"
+            >
+              <i class="bi bi-eye-slash"></i>
+            </button>
+          </div>
+          <small class="text-secondary d-block mt-2" style="font-size: 0.78rem; line-height: 1.5;">
+            Password must include: at least <strong>8 characters</strong>, one <strong>uppercase</strong> letter,
+            one <strong>lowercase</strong> letter, one <strong>number</strong>, and one <strong>special character</strong>
+            (e.g. ! @ # $).
+          </small>
+        </div>
+
+        <div class="d-flex justify-content-end mb-3">
+          <a href="/adminpage/forgot-password" class="reset-link"
+            >Forgot password?</a
+          >
+        </div>
+
+        <button id="submitButton" type="submit" class="btn btn-login w-100">
+          <span class="btn-label">Sign In</span>
+        </button>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </form>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const submitButton = document.getElementById("submitButton");
+        const submitLabel = submitButton.querySelector(".btn-label");
+        const feedback = document.getElementById("feedback");
+        const togglePasswordButton = document.getElementById("togglePassword");
+        const togglePasswordIcon = togglePasswordButton.querySelector("i");
+        // Set feedback function
+        const setFeedback = (message, type) => {
+          feedback.className = `feedback text-${type === "error" ? "danger" : type === "success" ? "success" : "secondary"}`;
+          feedback.innerHTML = "";
+
+          const icon = document.createElement("i");
+          icon.className = `bi ${type === "success" ? "bi-check-circle" : type === "error" ? "bi-exclamation-circle" : "bi-info-circle"} me-1`;
+          feedback.appendChild(icon);
+          feedback.appendChild(document.createTextNode(message));
+        };
+
+        // Toggle password visibility
+        togglePasswordButton.addEventListener("click", () => {
+          const isHidden = passwordInput.type === "password";
+          passwordInput.type = isHidden ? "text" : "password";
+          togglePasswordIcon.className = `bi ${isHidden ? "bi-eye" : "bi-eye-slash"}`;
+          togglePasswordButton.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password",
+          );
+        });
+
+        // Login form submission
+        loginForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const email = emailInput.value.trim();
+          const password = passwordInput.value.trim();
+
+          if (!email || !password) {
+            setFeedback("Please enter both email and password.", "error");
+            return;
+          }
+
+          submitButton.disabled = true;
+          submitLabel.textContent = "Signing in...";
+          setFeedback("Authenticating...", "info");
+
+          try {
+            const response = await fetch("/api/login", {
+              method: "POST",
+              credentials: "include",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+              setFeedback("Login successful. Redirecting...", "success");
+              window.setTimeout(() => {
+                window.location.href = "/adminpage/dashboard";
+              }, 800);
+            } else {
+              setFeedback(
+                data.message || "Invalid email or password.",
+                "error",
+              );
+            }
+          } catch (error) {
+            setFeedback(
+              "Unable to reach the server. Please try again.",
+              "error",
+            );
+          } finally {
+            submitLabel.textContent = "Sign In";
+            submitButton.disabled = false;
+          }
+        });
+
+        // Handle Enter key for login
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !submitButton.disabled) {
+            loginForm.dispatchEvent(new Event("submit"));
+          }
+        });
+
+        // Clear feedback on input
+        emailInput.addEventListener("input", () => {
+          if (feedback.textContent) {
+            feedback.textContent = "";
+            feedback.className = "feedback";
+          }
+        });
+
+        passwordInput.addEventListener("input", () => {
+          if (feedback.textContent) {
+            feedback.textContent = "";
+            feedback.className = "feedback";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pentecostal Faith Ministries · Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+    <style>
+        /* ── RESET & BASE ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", -apple-system, system-ui, sans-serif;
+            background: linear-gradient(135deg, #e8f0fe 0%, #f0f7ff 50%, #e8f0fe 100%);
+            min-height: 100vh;
+            color: #1a2332;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(66, 133, 244, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(66, 133, 244, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 20px rgba(66, 133, 244, 0.06);
+            border-right: 1px solid rgba(66, 133, 244, 0.06);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            text-align: center;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid rgba(66, 133, 244, 0.06);
+            margin-bottom: 1.75rem;
+        }
+
+        .brand-mark {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 0.85rem;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.65) 38%, rgba(66, 133, 244, 0.16) 100%);
+            box-shadow: 0 14px 34px -12px rgba(26, 115, 232, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-mark-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #4285f4, #1a73e8);
+        }
+
+        .brand-title {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            font-style: italic;
+            color: #1a2332;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-title span {
+            color: #4285f4;
+        }
+
+        .brand-subtitle {
+            font-size: 0.62rem;
+            color: #6b7a8f;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: #4a5a6a;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .nav-link:hover {
+            background: #f0f7ff;
+            color: #4285f4;
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #4285f4, #1a73e8);
+            color: #ffffff;
+            box-shadow: 0 4px 16px -4px rgba(66, 133, 244, 0.3);
+        }
+
+        .nav-link.active:hover {
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        /* ── MAIN CONTENT ── */
+        .main-content {
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-header h2 {
+            font-weight: 700;
+            color: #1a2332;
+            margin-bottom: 0;
+        }
+
+        .page-note {
+            color: #6b7a8f;
+            margin-top: 0.25rem;
+        }
+
+        .admin-badge {
+            background: #f0f7ff;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: #4285f4;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(66, 133, 244, 0.06);
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 32px rgba(66, 133, 244, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(66, 133, 244, 0.06);
+            padding: 1.15rem 1.35rem;
+            font-weight: 700;
+            color: #1a2332;
+        }
+
+        .feature-strip {
+            border-radius: 20px;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.08), rgba(26, 115, 232, 0.03));
+        }
+
+        /* ── BUTTONS ── */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #4285f4, #1a73e8);
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary-custom::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary-custom:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px -6px rgba(66, 133, 244, 0.4);
+            color: #ffffff;
+        }
+
+        .btn-primary-custom:active {
+            transform: scale(0.92) !important;
+        }
+
+        .btn-primary-custom:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-outline-custom {
+            border: 1.5px solid #4285f4;
+            border-radius: 12px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 600;
+            color: #4285f4;
+            background: transparent;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-outline-custom:hover {
+            background: #4285f4;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-custom:active {
+            transform: scale(0.92) !important;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger-custom {
+            background: linear-gradient(135deg, #ea4335, #d33426);
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-danger-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px -6px rgba(234, 67, 53, 0.4);
+            color: #ffffff;
+        }
+
+        /* ── VIDEO WRAPPER ── */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #eaf1ff;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-wrapper img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ── GALLERY ── */
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            box-shadow: 0 10px 24px rgba(26, 35, 50, 0.08);
+            display: block;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 35, 50, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 2rem;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* ── EVENT CARD ── */
+        .event-card {
+            border: 1px solid rgba(66, 133, 244, 0.08);
+            border-radius: 16px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            height: 100%;
+        }
+
+        .event-card:hover {
+            border-color: rgba(66, 133, 244, 0.16);
+            box-shadow: 0 4px 16px rgba(66, 133, 244, 0.08);
+        }
+
+        .event-card img {
+            border-radius: 12px;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* ── MODAL FIXES ── */
+        .modal {
+            z-index: 1050 !important;
+        }
+
+        .modal-backdrop {
+            z-index: 1040 !important;
+            background-color: rgba(0, 0, 0, 0.5) !important;
+        }
+
+        .modal-content {
+            position: relative;
+            z-index: 1060 !important;
+            border-radius: 20px !important;
+        }
+
+        .modal-dialog {
+            z-index: 1060 !important;
+        }
+
+        .modal-body input,
+        .modal-body textarea,
+        .modal-body select,
+        .modal-body button {
+            pointer-events: auto !important;
+            user-select: text !important;
+        }
+
+        body.modal-open {
+            overflow: hidden !important;
+            padding-right: 0 !important;
+        }
+
+        .modal.fade .modal-dialog {
+            transform: translate(0, -50px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .modal.show .modal-dialog {
+            transform: translate(0, 0);
+        }
+
+        .modal-open .page-shell {
+            pointer-events: none !important;
+        }
+
+        .modal-open .page-shell .modal {
+            pointer-events: auto !important;
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: #6b7a8f;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #d0dbe8;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .empty-state h6 {
+            color: #1a2332;
+            font-weight: 600;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .brand-mark {
+                width: 64px;
+                height: 64px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0 page-shell">
+        <div class="row g-0">
+
+            <!-- ============================================ -->
+            <!-- SIDEBAR                                      -->
+            <!-- ============================================ -->
+            <aside class="col-lg-2 col-md-3 sidebar">
+                <div class="sidebar-brand">
+                    <div class="brand-mark">
+                        <img src="church-logo.png" alt="Pentecostal Faith Ministries church logo"
+                        onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-fallback').style.display='flex';" />
+                        <div class="brand-mark-fallback" style="display:none"><i class="bi bi-cross"></i></div>
+                    </div>
+                    <div class="brand-title">Pentecostal <span>Faith</span></div>
+                    <div class="brand-subtitle">Ministries</div>
+                    <div class="mt-2" style="font-size:0.7rem;color:#6b7a8f;">
+                        <i class="bi bi-shield-check me-1"></i> Admin Panel
+                    </div>
+                </div>
+
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="#videos-pane" id="navVideos"><i class="bi bi-youtube"></i> YouTube Videos</a>
+                    <a class="nav-link" href="#gallery-pane" id="navGallery"><i class="bi bi-images"></i> Gallery</a>
+                    <a class="nav-link" href="#events-pane" id="navEvents"><i class="bi bi-calendar-event"></i> Events</a>
+                    <hr class="my-3" />
+                    <a class="nav-link" href="login.html" id="logoutLink"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </aside>
+
+            <!-- ============================================ -->
+            <!-- MAIN CONTENT                                -->
+            <!-- ============================================ -->
+            <main class="col-lg-10 col-md-9 main-content">
+
+                <!-- ── PAGE HEADER ── -->
+                <div class="page-header">
+                    <div>
+                        <h2>Content Manager</h2>
+                        <div class="page-note">Manage YouTube videos, gallery images, and the current event.</div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-primary-custom" id="addVideoButton"><i class="bi bi-plus-circle"></i> Add Video</button>
+                        <button class="btn btn-primary-custom" id="addImageButton"><i class="bi bi-upload"></i> Upload Photos</button>
+                        <button class="btn btn-primary-custom" id="addEventButton"><i class="bi bi-plus-circle"></i> Add Event</button>
+                    </div>
+                </div>
+
+                <!-- ── FEATURE STRIP ── -->
+                <div class="feature-strip mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">All Content</h5>
+                        <p class="mb-0 text-secondary">Add, edit, or remove videos, photos, and the current event.</p>
+                    </div>
+                    <span class="admin-badge" id="contentCountBadge">
+                        <i class="bi bi-folder me-1"></i> 0 items
+                    </span>
+                </div>
+
+                <!-- ── TABS / SECTIONS ── -->
+                <ul class="nav nav-tabs mb-4" id="contentTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="videos-tab" data-bs-toggle="tab" data-bs-target="#videos-pane" type="button" role="tab">Videos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="gallery-tab" data-bs-toggle="tab" data-bs-target="#gallery-pane" type="button" role="tab">Gallery</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events-pane" type="button" role="tab">Events</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+
+                    <!-- ── VIDEOS TAB ── -->
+                    <div class="tab-pane fade show active" id="videos-pane" role="tabpanel">
+
+                        <div class="card mb-4">
+                            <div class="card-header"><i class="bi bi-youtube me-2 text-danger"></i> Featured Video</div>
+                            <div class="card-body" id="featuredVideoCard"></div>
+                        </div>
+
+                        <div class="row g-3" id="videoGrid"></div>
+                    </div>
+
+                    <!-- ── GALLERY TAB ── -->
+                    <div class="tab-pane fade" id="gallery-pane" role="tabpanel">
+                        <div class="row g-3" id="galleryGrid"></div>
+                    </div>
+
+                    <!-- ── EVENTS TAB ── -->
+                    <div class="tab-pane fade" id="events-pane" role="tabpanel">
+                        <div class="row g-3" id="eventGrid"></div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: VIDEO                                -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold" id="videoModalTitle">Add YouTube Video</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="videoUrl">YouTube URL or ID <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="videoUrl" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
+                        <div id="videoPreview" class="mt-2" style="display:none;">
+                            <img src="" alt="Video preview" style="max-width:100%;height:auto;max-height:180px;border-radius:8px;" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="videoChannel">Channel Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="videoChannel" placeholder="e.g. Pentecostal Faith Ministries" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="videoDescription">Description</label>
+                        <textarea class="form-control" id="videoDescription" rows="3" placeholder="Brief description of the video"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="videoDate">Date <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="videoDate" />
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-outline-custom" data-bs-dismiss="modal" type="button">Cancel</button>
+                    <button class="btn btn-primary-custom" id="saveVideoBtn" type="button">Save Video</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: GALLERY                              -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold" id="galleryModalTitle">Upload Photos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="galleryFiles">Choose Photos <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="galleryFiles" accept="image/*" multiple />
+                        <small class="text-secondary">Select one or more images to upload.</small>
+                        <div id="galleryPreviews" class="mt-2 d-flex flex-wrap gap-2" style="display:none;"></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-outline-custom" data-bs-dismiss="modal" type="button">Cancel</button>
+                    <button class="btn btn-primary-custom" id="saveGalleryBtn" type="button">Upload Photos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: EVENT                                -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold" id="eventModalTitle">Add Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Only one event allowed — show a message if one already exists -->
+                    <div id="eventLimitWarning" class="alert alert-warning d-none">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        You already have an event. Only <strong>one</strong> event can be active at a time.
+                        Please delete the current event before adding a new one.
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="eventTitle">Event Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="eventTitle" placeholder="Enter event title" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="eventDescription">Description</label>
+                        <textarea class="form-control" id="eventDescription" rows="3" placeholder="Event description"></textarea>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="eventDate">Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="eventDate" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="eventTime">Time <span class="text-danger">*</span></label>
+                            <input type="time" class="form-control" id="eventTime" required />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="eventLocation">Location <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="eventLocation" placeholder="Event location" />
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="eventStatus">Status</label>
+                            <select class="form-control" id="eventStatus">
+                                <option value="Upcoming">Upcoming</option>
+                                <option value="Open">Open</option>
+                                <option value="Limited">Limited</option>
+                                <option value="Active">Active</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="eventImageFile">Event Image</label>
+                            <input type="file" class="form-control" id="eventImageFile" accept="image/*" />
+                            <small class="text-secondary">Upload an image for the event.</small>
+                            <div id="eventImagePreview" class="mt-2" style="display:none;">
+                                <img src="" alt="Image preview" style="max-width:100%;height:auto;max-height:200px;border-radius:8px;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-outline-custom" data-bs-dismiss="modal" type="button">Cancel</button>
+                    <button class="btn btn-primary-custom" id="saveEventBtn" type="button">Save Event</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS                                     -->
+    <!-- ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+        // ── HELPER: adminMedia ──
+        const adminMedia = {
+            escapeHtml(text) {
+                if (!text) return '';
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            },
+
+            readFileAsDataUrl(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result));
+                    reader.onerror = () => reject(new Error('Unable to read file'));
+                    reader.readAsDataURL(file);
+                });
+            },
+
+            normalizeYoutubeId(input) {
+                const value = String(input || '').trim();
+                if (!value) return null;
+                if (value.match(/^[a-zA-Z0-9_-]{11}$/)) return value;
+                try {
+                    const parsed = new URL(value);
+                    const v = parsed.searchParams.get('v');
+                    if (v && v.match(/^[a-zA-Z0-9_-]{11}$/)) return v;
+                    if (parsed.hostname.includes('youtu.be')) {
+                        const path = parsed.pathname.split('/').filter(Boolean);
+                        if (path.length) {
+                            const id = path[path.length - 1];
+                            if (id.match(/^[a-zA-Z0-9_-]{11}$/)) return id;
+                        }
+                    }
+                } catch (_) { /* not a URL */ }
+                const patterns = [
+                    /(?:youtube\.com\/watch\?v=)([^&]+)/,
+                    /(?:youtu\.be\/)([^?&]+)/,
+                    /(?:youtube\.com\/embed\/)([^?&]+)/,
+                    /(?:youtube\.com\/v\/)([^?&]+)/,
+                    /(?:youtube\.com\/shorts\/)([^?&]+)/,
+                    /^([a-zA-Z0-9_-]{11})$/
+                ];
+                for (const p of patterns) {
+                    const m = value.match(p);
+                    if (m && m[1]) return m[1];
+                }
+                return null;
+            },
+
+            youtubeWatchUrl(id) { return `https://www.youtube.com/watch?v=${id}`; },
+
+            youtubeThumbnailUrl(id) { return `https://img.youtube.com/vi/${id}/hqdefault.jpg`; },
+
+            formatDateLabel(dateValue) {
+                const d = new Date(dateValue);
+                if (isNaN(d.getTime())) return dateValue;
+                return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            },
+
+            formatTimeLabel(timeValue) {
+                const d = new Date(`2000-01-01T${timeValue}`);
+                if (isNaN(d.getTime())) return timeValue;
+                return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            }
+        };
+
+        // ── DATA (all empty initially) ──
+        let videos = [];
+        let galleryItems = [];
+        let events = []; // max 1 item
+
+        // ── REFERENCES ──
+        const videoGrid = document.getElementById('videoGrid');
+        const featuredVideoCard = document.getElementById('featuredVideoCard');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const eventGrid = document.getElementById('eventGrid');
+        const contentCountBadge = document.getElementById('contentCountBadge');
+
+        // ── MODAL INSTANCES ──
+        const videoModalEl = document.getElementById('videoModal');
+        const galleryModalEl = document.getElementById('galleryModal');
+        const eventModalEl = document.getElementById('eventModal');
+        const videoModal = new bootstrap.Modal(videoModalEl);
+        const galleryModal = new bootstrap.Modal(galleryModalEl);
+        const eventModal = new bootstrap.Modal(eventModalEl);
+
+        // ── VIDEO MODAL ELEMENTS ──
+        const videoUrlInput = document.getElementById('videoUrl');
+        const videoChannelInput = document.getElementById('videoChannel');
+        const videoDescriptionInput = document.getElementById('videoDescription');
+        const videoDateInput = document.getElementById('videoDate');
+        const videoPreview = document.getElementById('videoPreview');
+        const videoPreviewImg = videoPreview.querySelector('img');
+        let editingVideoId = null;
+
+        // ── GALLERY MODAL ELEMENTS ──
+        const galleryFilesInput = document.getElementById('galleryFiles');
+        const galleryPreviews = document.getElementById('galleryPreviews');
+
+        // ── EVENT MODAL ELEMENTS ──
+        const eventTitleInput = document.getElementById('eventTitle');
+        const eventDescriptionInput = document.getElementById('eventDescription');
+        const eventDateInput = document.getElementById('eventDate');
+        const eventTimeInput = document.getElementById('eventTime');
+        const eventLocationInput = document.getElementById('eventLocation');
+        const eventStatusInput = document.getElementById('eventStatus');
+        const eventImageFileInput = document.getElementById('eventImageFile');
+        const eventImagePreview = document.getElementById('eventImagePreview');
+        const eventImagePreviewImg = eventImagePreview.querySelector('img');
+        const eventLimitWarning = document.getElementById('eventLimitWarning');
+        let editingEventId = null;
+
+        // ── UPDATE COUNTER ──
+        function updateCounter() {
+            const total = videos.length + galleryItems.length + events.length;
+            contentCountBadge.innerHTML = `<i class="bi bi-folder me-1"></i> ${total} items`;
+        }
+
+        // ═══════════════════════════════════════════════
+        //  VIDEOS
+        // ═══════════════════════════════════════════════
+
+        function renderVideos() {
+            if (!videos.length) {
+                featuredVideoCard.innerHTML = `
+                        <div class="empty-state">
+                            <i class="bi bi-youtube"></i>
+                            <h6>No videos yet</h6>
+                            <p class="text-secondary mb-0">Click "Add Video" to upload your first YouTube video.</p>
+                        </div>
+                    `;
+                videoGrid.innerHTML = '';
+                updateCounter();
+                return;
+            }
+
+            const featured = videos[0];
+            const fid = adminMedia.normalizeYoutubeId(featured.videoUrl);
+            featuredVideoCard.innerHTML = `
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-5">
+                            <a href="${adminMedia.youtubeWatchUrl(fid)}" target="_blank" rel="noopener">
+                                <div class="video-wrapper">
+                                    <img src="${adminMedia.youtubeThumbnailUrl(fid)}" alt="${adminMedia.escapeHtml(featured.title)}" />
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-7">
+                            <h6 class="fw-semibold mb-1">${adminMedia.escapeHtml(featured.title)}</h6>
+                            <small class="text-secondary d-block mb-2"><i class="bi bi-person me-1"></i> ${adminMedia.escapeHtml(featured.channel)}</small>
+                            <p class="text-secondary mb-2">${adminMedia.escapeHtml(featured.description)}</p>
+                            <small class="text-secondary d-block mb-3"><i class="bi bi-calendar me-1"></i> ${adminMedia.escapeHtml(featured.dateLabel || featured.date || '')}</small>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-primary-custom btn-sm" onclick="editVideo(${featured.id})">Edit</button>
+                                <button class="btn btn-outline-custom btn-sm" onclick="deleteVideo(${featured.id})">Delete</button>
+                                <a class="btn btn-outline-custom btn-sm" href="${adminMedia.youtubeWatchUrl(fid)}" target="_blank" rel="noopener">Watch</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            const remaining = videos.slice(1);
+            videoGrid.innerHTML = remaining.map(v => {
+                const vid = adminMedia.normalizeYoutubeId(v.videoUrl);
+                return `
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <a href="${adminMedia.youtubeWatchUrl(vid)}" target="_blank" rel="noopener">
+                                    <img src="${adminMedia.youtubeThumbnailUrl(vid)}" alt="${adminMedia.escapeHtml(v.title)}" class="card-img-top" style="height:200px;object-fit:cover;" />
+                                </a>
+                                <div class="card-body">
+                                    <h6 class="fw-semibold mb-1">${adminMedia.escapeHtml(v.title)}</h6>
+                                    <small class="text-secondary d-block mb-1"><i class="bi bi-person me-1"></i> ${adminMedia.escapeHtml(v.channel)}</small>
+                                    <p class="small text-secondary mb-2">${adminMedia.escapeHtml(v.description)}</p>
+                                    <small class="text-secondary d-block"><i class="bi bi-calendar me-1"></i> ${adminMedia.escapeHtml(v.dateLabel || v.date || '')}</small>
+                                    <div class="mt-3 d-flex gap-2">
+                                        <button class="btn btn-primary-custom btn-sm flex-grow-1" onclick="editVideo(${v.id})">Edit</button>
+                                        <button class="btn btn-outline-custom btn-sm flex-grow-1" onclick="deleteVideo(${v.id})">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+            }).join('');
+
+            updateCounter();
+        }
+
+        function openVideoModal(video = null) {
+            editingVideoId = video ? video.id : null;
+            document.getElementById('videoModalTitle').textContent = video ? 'Edit YouTube Video' : 'Add YouTube Video';
+            videoUrlInput.value = video ? video.videoUrl : '';
+            videoChannelInput.value = video ? video.channel : '';
+            videoDescriptionInput.value = video ? video.description : '';
+            videoDateInput.value = video ? (video.date || '') : '';
+            videoPreview.style.display = 'none';
+            if (video && video.videoUrl) {
+                const id = adminMedia.normalizeYoutubeId(video.videoUrl);
+                if (id) {
+                    videoPreviewImg.src = adminMedia.youtubeThumbnailUrl(id);
+                    videoPreview.style.display = 'block';
+                }
+            }
+            videoModal.show();
+        }
+
+        function saveVideo() {
+            const url = videoUrlInput.value.trim();
+            const channel = videoChannelInput.value.trim();
+            const description = videoDescriptionInput.value.trim();
+            const date = videoDateInput.value;
+
+            const videoId = adminMedia.normalizeYoutubeId(url);
+            if (!videoId) {
+                alert('Please enter a valid YouTube URL or video ID.');
+                return;
+            }
+            if (!channel) {
+                alert('Please enter a channel name.');
+                return;
+            }
+            if (!date) {
+                alert('Please select a date.');
+                return;
+            }
+
+            const title = `Video from ${channel}`;
+
+            if (editingVideoId === null) {
+                videos.unshift({
+                    id: Date.now(),
+                    title: title,
+                    videoUrl: adminMedia.youtubeWatchUrl(videoId),
+                    channel: channel,
+                    description: description,
+                    date: date,
+                    dateLabel: adminMedia.formatDateLabel(date)
+                });
+            } else {
+                const v = videos.find(x => x.id === editingVideoId);
+                if (v) {
+                    v.title = title;
+                    v.videoUrl = adminMedia.youtubeWatchUrl(videoId);
+                    v.channel = channel;
+                    v.description = description;
+                    v.date = date;
+                    v.dateLabel = adminMedia.formatDateLabel(date);
+                }
+            }
+            renderVideos();
+            videoModal.hide();
+        }
+
+        window.editVideo = function(id) {
+            const v = videos.find(x => x.id === id);
+            if (v) openVideoModal(v);
+        };
+
+        window.deleteVideo = function(id) {
+            if (!confirm('Delete this video?')) return;
+            videos = videos.filter(x => x.id !== id);
+            renderVideos();
+        };
+
+        // ── VIDEO URL PREVIEW ──
+        videoUrlInput.addEventListener('input', function() {
+            const id = adminMedia.normalizeYoutubeId(this.value);
+            if (id) {
+                videoPreviewImg.src = adminMedia.youtubeThumbnailUrl(id);
+                videoPreview.style.display = 'block';
+            } else {
+                videoPreview.style.display = 'none';
+            }
+        });
+
+        // ═══════════════════════════════════════════════
+        //  GALLERY
+        // ═══════════════════════════════════════════════
+
+        function renderGallery() {
+            if (!galleryItems.length) {
+                galleryGrid.innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-state">
+                                <i class="bi bi-images"></i>
+                                <h6>No photos yet</h6>
+                                <p class="text-secondary mb-0">Click "Upload Photos" to add images to the gallery.</p>
+                            </div>
+                        </div>
+                    `;
+                updateCounter();
+                return;
+            }
+
+            galleryGrid.innerHTML = galleryItems.map(item => `
+                    <div class="col-md-3 col-sm-4 col-6">
+                        <div class="card h-100">
+                            <a href="${item.src}" target="_blank" rel="noopener" class="gallery-item d-block">
+                                <img src="${item.src}" alt="Gallery image" loading="lazy" />
+                                <div class="overlay"><i class="bi bi-eye"></i></div>
+                            </a>
+                            <div class="card-body p-3">
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-custom btn-sm flex-grow-1" onclick="deleteGalleryItem(${item.id})">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+            updateCounter();
+        }
+
+        function openGalleryModal() {
+            galleryFilesInput.value = '';
+            galleryPreviews.innerHTML = '';
+            galleryPreviews.style.display = 'none';
+            document.getElementById('galleryModalTitle').textContent = 'Upload Photos';
+            galleryModal.show();
+        }
+
+        galleryFilesInput.addEventListener('change', async function() {
+            galleryPreviews.innerHTML = '';
+            const files = Array.from(this.files || []);
+            if (files.length) {
+                galleryPreviews.style.display = 'flex';
+                for (const file of files) {
+                    const dataUrl = await adminMedia.readFileAsDataUrl(file);
+                    const img = document.createElement('img');
+                    img.src = dataUrl;
+                    img.alt = 'Preview';
+                    img.style.cssText = 'width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #eaf1ff;';
+                    galleryPreviews.appendChild(img);
+                }
+            } else {
+                galleryPreviews.style.display = 'none';
+            }
+        });
+
+        async function saveGalleryItem() {
+            const files = Array.from(galleryFilesInput.files || []);
+            if (!files.length) {
+                alert('Please select at least one photo to upload.');
+                return;
+            }
+
+            const sources = await Promise.all(files.map(f => adminMedia.readFileAsDataUrl(f)));
+            sources.forEach((src) => {
+                galleryItems.unshift({
+                    id: Date.now() + Math.random() * 1000,
+                    src: src,
+                });
+            });
+
+            renderGallery();
+            galleryModal.hide();
+        }
+
+        window.deleteGalleryItem = function(id) {
+            if (!confirm('Delete this image?')) return;
+            galleryItems = galleryItems.filter(x => x.id !== id);
+            renderGallery();
+        };
+
+        // ═══════════════════════════════════════════════
+        //  EVENTS — only ONE at a time
+        // ═══════════════════════════════════════════════
+
+        function renderEvents() {
+            if (!events.length) {
+                eventGrid.innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-state">
+                                <i class="bi bi-calendar-event"></i>
+                                <h6>No event scheduled</h6>
+                                <p class="text-secondary mb-0">Click "Add Event" to create your church event.<br><small class="text-muted">Only <strong>one</strong> event can be active at a time.</small></p>
+                            </div>
+                        </div>
+                    `;
+                updateCounter();
+                // Enable the Add Event button
+                document.getElementById('addEventButton').disabled = false;
+                return;
+            }
+
+            // Only one event
+            const e = events[0];
+            eventGrid.innerHTML = `
+                    <div class="col-lg-8 mx-auto">
+                        <div class="event-card">
+                            ${e.image ? `<img src="${e.image}" alt="${adminMedia.escapeHtml(e.title)}" />` : ''}
+                            <div class="mt-3 d-flex justify-content-between align-items-start gap-2">
+                                <h4 class="fw-semibold mb-0">${adminMedia.escapeHtml(e.title)}</h4>
+                                <span class="badge ${e.status === 'Limited' ? 'bg-warning text-dark' : e.status === 'Open' ? 'bg-info' : 'bg-success'}">${adminMedia.escapeHtml(e.status)}</span>
+                            </div>
+                            <div class="mt-2">
+                                <small class="text-secondary d-block"><i class="bi bi-calendar me-1"></i> ${adminMedia.formatDateLabel(e.date)} · ${adminMedia.formatTimeLabel(e.time)}</small>
+                                <small class="text-secondary d-block"><i class="bi bi-geo-alt me-1"></i> ${adminMedia.escapeHtml(e.location)}</small>
+                            </div>
+                            <p class="text-secondary mt-2 mb-3">${adminMedia.escapeHtml(e.description)}</p>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary-custom btn-sm" onclick="editEvent(${e.id})">Edit</button>
+                                <button class="btn btn-danger-custom btn-sm" onclick="deleteEvent(${e.id})"><i class="bi bi-trash"></i> Delete Event</button>
+                            </div>
+                            <div class="mt-3 text-muted small">
+                                <i class="bi bi-info-circle"></i> Only one event can be active at a time. Delete this event to add a new one.
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            // Disable the Add Event button since one already exists
+            document.getElementById('addEventButton').disabled = true;
+            updateCounter();
+        }
+
+        function openEventModal(event = null) {
+            // Check if an event already exists (and we're not editing it)
+            if (events.length > 0 && (event === null || event.id !== events[0].id)) {
+                eventLimitWarning.classList.remove('d-none');
+                // Disable form fields
+                document.querySelectorAll('#eventModal .modal-body input, #eventModal .modal-body textarea, #eventModal .modal-body select')
+                    .forEach(el => el.disabled = true);
+                document.getElementById('saveEventBtn').disabled = true;
+            } else {
+                eventLimitWarning.classList.add('d-none');
+                document.querySelectorAll('#eventModal .modal-body input, #eventModal .modal-body textarea, #eventModal .modal-body select')
+                    .forEach(el => el.disabled = false);
+                document.getElementById('saveEventBtn').disabled = false;
+            }
+
+            editingEventId = event ? event.id : null;
+            document.getElementById('eventModalTitle').textContent = event ? 'Edit Event' : 'Add Event';
+            eventTitleInput.value = event ? event.title : '';
+            eventDescriptionInput.value = event ? event.description : '';
+            eventDateInput.value = event ? event.date : '';
+            eventTimeInput.value = event ? event.time : '';
+            eventLocationInput.value = event ? event.location : '';
+            eventStatusInput.value = event ? event.status : 'Upcoming';
+            eventImageFileInput.value = '';
+            eventImagePreview.style.display = 'none';
+
+            if (event && event.image) {
+                eventImagePreviewImg.src = event.image;
+                eventImagePreview.style.display = 'block';
+            }
+
+            eventModal.show();
+        }
+
+        eventImageFileInput.addEventListener('change', async function() {
+            const file = this.files && this.files[0];
+            if (file) {
+                const dataUrl = await adminMedia.readFileAsDataUrl(file);
+                eventImagePreviewImg.src = dataUrl;
+                eventImagePreview.style.display = 'block';
+            } else {
+                eventImagePreview.style.display = 'none';
+            }
+        });
+
+        async function saveEvent() {
+            const title = eventTitleInput.value.trim();
+            const description = eventDescriptionInput.value.trim();
+            const date = eventDateInput.value;
+            const time = eventTimeInput.value;
+            const location = eventLocationInput.value.trim();
+            const status = eventStatusInput.value;
+            const file = eventImageFileInput.files && eventImageFileInput.files[0];
+
+            if (!title || !date || !time || !location) {
+                alert('Please fill in the title, date, time, and location.');
+                return;
+            }
+
+            let image = null;
+            if (file) {
+                image = await adminMedia.readFileAsDataUrl(file);
+            }
+
+            // If no image uploaded, use a placeholder
+            if (!image) {
+                image = `https://picsum.photos/seed/event-${Date.now()}/600/300`;
+            }
+
+            // Enforce: only ONE event
+            if (editingEventId === null) {
+                // If there's already an event, block it
+                if (events.length > 0) {
+                    alert('You already have an event. Please delete the current event before adding a new one.');
+                    return;
+                }
+                events.unshift({
+                    id: Date.now(),
+                    title,
+                    description,
+                    date,
+                    time,
+                    location,
+                    status,
+                    image
+                });
+            } else {
+                const e = events.find(x => x.id === editingEventId);
+                if (e) {
+                    e.title = title;
+                    e.description = description;
+                    e.date = date;
+                    e.time = time;
+                    e.location = location;
+                    e.status = status;
+                    if (file) e.image = image;
+                    // If no new file, keep existing image
+                }
+            }
+            renderEvents();
+            eventModal.hide();
+        }
+
+        window.editEvent = function(id) {
+            const e = events.find(x => x.id === id);
+            if (e) openEventModal(e);
+        };
+
+        window.deleteEvent = function(id) {
+            if (!confirm('Delete this event? This will allow you to add a new one.')) return;
+            events = events.filter(x => x.id !== id);
+            renderEvents();
+            // Re-enable the Add Event button
+            document.getElementById('addEventButton').disabled = false;
+        };
+
+        // ═══════════════════════════════════════════════
+        //  BUTTON BINDINGS
+        // ═══════════════════════════════════════════════
+
+        document.getElementById('addVideoButton').addEventListener('click', () => openVideoModal());
+        document.getElementById('saveVideoBtn').addEventListener('click', saveVideo);
+
+        document.getElementById('addImageButton').addEventListener('click', () => openGalleryModal());
+        document.getElementById('saveGalleryBtn').addEventListener('click', saveGalleryItem);
+
+        document.getElementById('addEventButton').addEventListener('click', () => {
+            // If an event already exists, show a message
+            if (events.length > 0) {
+                alert('You already have an event. Please delete the current event before adding a new one.');
+                return;
+            }
+            openEventModal();
+        });
+        document.getElementById('saveEventBtn').addEventListener('click', saveEvent);
+
+        // ── CLEANUP ON MODAL HIDE ──
+        videoModalEl.addEventListener('hidden.bs.modal', () => {
+            videoPreview.style.display = 'none';
+        });
+        galleryModalEl.addEventListener('hidden.bs.modal', () => {
+            galleryPreviews.innerHTML = '';
+            galleryPreviews.style.display = 'none';
+        });
+        eventModalEl.addEventListener('hidden.bs.modal', () => {
+            eventImagePreview.style.display = 'none';
+            eventLimitWarning.classList.add('d-none');
+            document.querySelectorAll('#eventModal .modal-body input, #eventModal .modal-body textarea, #eventModal .modal-body select')
+                .forEach(el => el.disabled = false);
+            document.getElementById('saveEventBtn').disabled = false;
+        });
+
+        // ── LOGOUT CONFIRMATION ──
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            if (!confirm('Are you sure you want to logout?')) e.preventDefault();
+        });
+
+        // ── SIDEBAR NAV: switch tabs ──
+        document.getElementById('navVideos').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('[data-bs-target="#videos-pane"]')?.click();
+            document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+        document.getElementById('navGallery').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('[data-bs-target="#gallery-pane"]')?.click();
+            document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+        document.getElementById('navEvents').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('[data-bs-target="#events-pane"]')?.click();
+            document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+
+        // ── TAB CHANGE: update sidebar active state ──
+        document.querySelectorAll('#contentTabs .nav-link').forEach(tab => {
+            tab.addEventListener('shown.bs.tab', function(e) {
+                const target = this.getAttribute('data-bs-target');
+                document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+                if (target === '#videos-pane') {
+                    document.getElementById('navVideos').classList.add('active');
+                } else if (target === '#gallery-pane') {
+                    document.getElementById('navGallery').classList.add('active');
+                } else if (target === '#events-pane') {
+                    document.getElementById('navEvents').classList.add('active');
+                }
+            });
+        });
+
+        // ── INIT ──
+        renderVideos();
+        renderGallery();
+        renderEvents();
+
+        // ── Set default date for video form ──
+        const today = new Date().toISOString().split('T')[0];
+        videoDateInput.value = today;
+    </script>
+</body>
+</html>

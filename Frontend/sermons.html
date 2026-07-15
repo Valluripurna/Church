@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Sermons | Pentecostal Faith Ministries</title>
+  <meta name="description" content="Watch and revisit past sermons from our digital sermon library." />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Pentecostal Faith Ministries logo" />
+        <span class="brand-name">Pentecostal <span>Faith Ministries</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="">Home</a>
+        <a href="about.html" class="">About Us</a>
+        <a href="worship.html" class="">Worship Services</a>
+        <a href="sermons.html" class="active">Sermons</a>
+        <a href="ministries.html" class="">Ministries</a>
+        <a href="giving.html" class="">Giving</a>
+        <a href="gallery.html" class="">Gallery</a>
+        <a href="contact.html" class="">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-sub" style="--hero-img:url('https://picsum.photos/seed/pfm-sermons/1600/900')">
+      <div class="hero-inner">
+        <span class="eyebrow">Sermon Library</span>
+        <h1>Sermons</h1>
+        <p class="lead">Revisit past messages and grow in the Word wherever you are.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="grid grid-3 fade-in-up" id="sermonsGrid">
+          <div class="col-12 text-center py-5" id="sermonsLoading">
+            <p class="text-secondary">Loading sermons...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="images/logo.png" alt="Pentecostal Faith Ministries logo" />
+            <span class="church-name">Pentecostal Faith Ministries</span>
+          </div>
+          <p class="footer-tagline">A house of faith, hope and love — building lives on the foundation of Christ since 1990.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.75 7.36L3 20l1.2-5.13A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="worship.html">Worship Services</a></li>
+            <li><a href="sermons.html">Sermons</a></li>
+            <li><a href="ministries.html">Ministries</a></li>
+            <li><a href="giving.html">Giving</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Service Times</h4>
+          <p>Sunday Worship — 9:00 AM</p>
+          <p>Sunday Evening — 5:00 PM</p>
+          <p>Wednesday Prayer — 6:30 PM</p>
+          <p>Friday Bible Study — 6:30 PM</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>12 Faith Avenue, Grace District, Lagos</p>
+          <p>+234 801 234 5678</p>
+          <p>info@pentecostalfaithministries.org</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Pentecostal Faith Ministries. All rights reserved.
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    function youtubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : (url.match(/^[a-zA-Z0-9_-]{11}$/) ? url : null);
+    }
+    function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+    async function loadSermons() {
+      const grid = document.getElementById('sermonsGrid');
+      try {
+        const res = await fetch('/api/videos');
+        const data = await res.json();
+        const videos = data.videos || [];
+        if (!videos.length) {
+          grid.innerHTML = '<p class="text-secondary text-center py-5">No sermons available yet. Check back soon.</p>';
+          return;
+        }
+        grid.innerHTML = videos.map(v => {
+          const id = youtubeId(v.videoUrl);
+          const thumb = id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : 'images/sermon-thumbnails/sermon-1.jpg';
+          const href = id ? `https://www.youtube.com/watch?v=${id}` : v.videoUrl;
+          return `<a class="card sermon-card" href="${href}" target="_blank" rel="noopener">
+            <div class="sermon-thumb">
+              <img src="${thumb}" alt="${esc(v.title)} thumbnail" />
+              <div class="play-badge"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+            </div>
+            <div class="sermon-body">
+              <div class="sermon-meta">${esc(v.channel)}</div>
+              <h3>${esc(v.title)}</h3>
+              <p>${esc(v.description)}</p>
+              <div class="sermon-date">${esc(v.date)}</div>
+            </div>
+          </a>`;
+        }).join('');
+      } catch {
+        grid.innerHTML = '<p class="text-secondary text-center py-5">Unable to load sermons right now.</p>';
+      }
+    }
+    loadSermons();
+  </script>
+</body>
+</html>

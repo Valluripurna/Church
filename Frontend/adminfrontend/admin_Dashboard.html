@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pentecostal Faith Ministries · Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+    <style>
+        /* ── RESET & BASE ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Inter", -apple-system, system-ui, sans-serif;
+            background: linear-gradient(135deg, #e8f0fe 0%, #f0f7ff 50%, #e8f0fe 100%);
+            min-height: 100vh;
+            color: #1a2332;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(66, 133, 244, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(66, 133, 244, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .page-shell {
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+        .page-shell.is-ready {
+            display: block;
+        }
+        .auth-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, #e8f0fe 0%, #f0f7ff 50%, #e8f0fe 100%);
+            color: #4a5a6a;
+            font-weight: 500;
+        }
+        .auth-gate.is-hidden {
+            display: none;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 20px rgba(66, 133, 244, 0.06);
+            border-right: 1px solid rgba(66, 133, 244, 0.06);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .sidebar-brand {
+            text-align: center;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid rgba(66, 133, 244, 0.06);
+            margin-bottom: 1.75rem;
+        }
+        .brand-mark {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 0.85rem;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.65) 38%, rgba(66, 133, 244, 0.16) 100%);
+            box-shadow: 0 14px 34px -12px rgba(26, 115, 232, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+        }
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .brand-mark-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #4285f4, #1a73e8);
+        }
+        .brand-title {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            font-style: italic;
+            color: #1a2332;
+            letter-spacing: -0.5px;
+        }
+        .brand-title span {
+            color: #4285f4;
+        }
+        .brand-subtitle {
+            font-size: 0.62rem;
+            color: #6b7a8f;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: #4a5a6a;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .nav-link i {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+        .nav-link:hover {
+            background: #f0f7ff;
+            color: #4285f4;
+            transform: translateX(4px);
+        }
+        .nav-link.active {
+            background: linear-gradient(135deg, #4285f4, #1a73e8);
+            color: #ffffff;
+            box-shadow: 0 4px 16px -4px rgba(66, 133, 244, 0.3);
+        }
+        .nav-link.active:hover {
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        /* ── MAIN CONTENT ── */
+        .main-content {
+            padding: 2rem;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-header h2 {
+            font-weight: 700;
+            color: #1a2332;
+            margin-bottom: 0;
+        }
+        .page-header h2 small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #6b7a8f;
+            margin-left: 0.5rem;
+        }
+        .page-note {
+            color: #6b7a8f;
+            margin-top: 0.25rem;
+        }
+        .admin-badge {
+            background: #f0f7ff;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: #4285f4;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(66, 133, 244, 0.06);
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+        .card:hover {
+            box-shadow: 0 8px 32px rgba(66, 133, 244, 0.1);
+            transform: translateY(-2px);
+        }
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(66, 133, 244, 0.06);
+            padding: 1.15rem 1.35rem;
+            font-weight: 700;
+            color: #1a2332;
+        }
+        .feature-strip {
+            border-radius: 20px;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.08), rgba(26, 115, 232, 0.03));
+        }
+
+        /* ── BUTTONS ── */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #4285f4, #1a73e8);
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .btn-primary-custom::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary-custom:hover::before {
+            left: 100%;
+        }
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px -6px rgba(66, 133, 244, 0.4);
+            color: #ffffff;
+        }
+        .btn-primary-custom:active {
+            transform: scale(0.92) !important;
+        }
+        .btn-primary-custom:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .btn-outline-custom {
+            border: 1.5px solid #4285f4;
+            border-radius: 12px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 600;
+            color: #4285f4;
+            background: transparent;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .btn-outline-custom:hover {
+            background: #4285f4;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .btn-outline-custom:active {
+            transform: scale(0.92) !important;
+        }
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        .btn-danger-custom {
+            background: linear-gradient(135deg, #ea4335, #d33426);
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .btn-danger-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px -6px rgba(234, 67, 53, 0.4);
+            color: #ffffff;
+        }
+
+        /* ── VIDEO WRAPPER ── */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #eaf1ff;
+        }
+        .video-wrapper img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ── GALLERY ── */
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            box-shadow: 0 10px 24px rgba(26, 35, 50, 0.08);
+            display: block;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 35, 50, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 2rem;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* ── EVENT CARD ── */
+        .event-card {
+            border: 1px solid rgba(66, 133, 244, 0.08);
+            border-radius: 16px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            height: 100%;
+        }
+        .event-card:hover {
+            border-color: rgba(66, 133, 244, 0.16);
+            box-shadow: 0 4px 16px rgba(66, 133, 244, 0.08);
+        }
+        .event-card img {
+            border-radius: 12px;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* ── STAT CARDS ── */
+        .stat-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            padding: 1.25rem;
+            box-shadow: 0 4px 20px rgba(66, 133, 244, 0.06);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .stat-card:hover {
+            box-shadow: 0 8px 32px rgba(66, 133, 244, 0.1);
+            transform: translateY(-2px);
+        }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        /* ── SECTION TOGGLES ── */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        /* ── MODAL FIXES ── */
+        .modal {
+            z-index: 1050 !important;
+        }
+        .modal-backdrop {
+            z-index: 1040 !important;
+            background-color: rgba(0, 0, 0, 0.5) !important;
+        }
+        .modal-content {
+            position: relative;
+            z-index: 1060 !important;
+            border-radius: 20px !important;
+        }
+        .modal-dialog {
+            z-index: 1060 !important;
+        }
+        .modal-body input,
+        .modal-body textarea,
+        .modal-body select,
+        .modal-body button {
+            pointer-events: auto !important;
+            user-select: text !important;
+        }
+        body.modal-open {
+            overflow: hidden !important;
+            padding-right: 0 !important;
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: #6b7a8f;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            color: #d0dbe8;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .empty-state h6 {
+            color: #1a2332;
+            font-weight: 600;
+        }
+
+        /* ── DASHBOARD EVENT LIST ── */
+        .dash-event-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(66, 133, 244, 0.06);
+        }
+        .dash-event-item:last-child {
+            border-bottom: none;
+        }
+        .dash-event-date {
+            min-width: 56px;
+            text-align: center;
+            background: rgba(66, 133, 244, 0.06);
+            border-radius: 12px;
+            padding: 0.4rem 0.2rem;
+        }
+        .dash-event-date .day {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #4285f4;
+            line-height: 1.2;
+        }
+        .dash-event-date .month {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: #6b7a8f;
+            letter-spacing: 0.5px;
+        }
+        .dash-event-content {
+            flex: 1;
+        }
+        .dash-event-content h6 {
+            margin-bottom: 0.1rem;
+            font-weight: 600;
+        }
+        .dash-event-content small {
+            color: #6b7a8f;
+        }
+
+        /* ── RECENT VIDEOS ON DASHBOARD ── */
+        .recent-video-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(66, 133, 244, 0.06);
+            align-items: center;
+        }
+        .recent-video-item:last-child {
+            border-bottom: none;
+        }
+        .recent-video-thumb {
+            width: 100px;
+            min-width: 100px;
+            height: 56px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #eaf1ff;
+        }
+        .recent-video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .recent-video-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .recent-video-info h6 {
+            margin-bottom: 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .recent-video-info small {
+            color: #6b7a8f;
+            font-size: 0.75rem;
+        }
+        .event-limit-notice {
+            background: #fff3cd;
+            border-radius: 12px;
+            padding: 1rem;
+            border-left: 4px solid #ffc107;
+        }
+
+        /* ── ADMIN USERS ── */
+        .user-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background: #f8faff;
+            border: 1px solid rgba(66, 133, 244, 0.06);
+        }
+        .user-list-item:hover {
+            background: #f0f7ff;
+        }
+        .user-list-item .user-id {
+            font-weight: 600;
+        }
+        .user-list-item .user-meta {
+            font-size: 0.8rem;
+            color: #6b7a8f;
+        }
+        .user-list-item .btn-sm {
+            padding: 0.25rem 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+            .main-content {
+                padding: 1rem;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .brand-mark {
+                width: 64px;
+                height: 64px;
+            }
+            .recent-video-thumb {
+                width: 70px;
+                min-width: 70px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-gate" id="authGate">
+        <div class="spinner-border text-primary" role="status"></div>
+        <div>Checking your session…</div>
+    </div>
+    <div class="container-fluid p-0 page-shell" id="pageShell">
+        <div class="row g-0">
+
+            <!-- ============================================ -->
+            <!-- SIDEBAR                                      -->
+            <!-- ============================================ -->
+            <aside class="col-lg-2 col-md-3 sidebar">
+                <div class="sidebar-brand">
+                    <div class="brand-mark">
+                        <img src="church-logo.png" alt="Pentecostal Faith Ministries church logo"
+                        onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-fallback').style.display='flex';" />
+                        <div class="brand-mark-fallback" style="display:none"><i class="bi bi-cross"></i></div>
+                    </div>
+                    <div class="brand-title">Pentecostal <span>Faith</span></div>
+                    <div class="brand-subtitle">Ministries</div>
+                    <div class="mt-2" style="font-size:0.7rem;color:#6b7a8f;">
+                        <i class="bi bi-shield-check me-1"></i> Admin Panel
+                    </div>
+                </div>
+
+                <nav class="nav flex-column" id="sidebarNav">
+                    <a class="nav-link active" data-section="dashboard" href="#"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+                    <a class="nav-link" data-section="videos" href="#"><i class="bi bi-youtube"></i> YouTube Videos</a>
+                    <a class="nav-link" data-section="gallery" href="#"><i class="bi bi-images"></i> Gallery</a>
+                    <a class="nav-link" data-section="events" href="#"><i class="bi bi-calendar-event"></i> Events</a>
+                    <a class="nav-link" data-section="admin-users" href="#"><i class="bi bi-person-gear"></i> Admin Users</a>
+                    <a class="nav-link" data-section="audit-logs" href="#"><i class="bi bi-journal-text"></i> Audit Logs</a>
+                    <hr class="my-3" />
+                    <a class="nav-link" href="#" id="logoutLink"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </aside>
+
+            <!-- ============================================ -->
+            <!-- MAIN CONTENT                                -->
+            <!-- ============================================ -->
+            <main class="col-lg-10 col-md-9 main-content">
+
+                <!-- ── PAGE HEADER ── -->
+                <div class="page-header">
+                    <div>
+                        <h2 id="pageTitle">Dashboard <small>Overview</small></h2>
+                        <div class="page-note" id="pageSubtitle">Manage your ministry content from one place.</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <span class="admin-badge"><i class="bi bi-person-circle me-1"></i> Admin</span>
+                        <span class="admin-badge" id="contentCountBadge">
+                            <i class="bi bi-database me-1"></i> 0 items
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- SECTION: DASHBOARD                          -->
+                <!-- ============================================ -->
+                <div class="page-section active" id="section-dashboard">
+
+                    <!-- Quick action buttons -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <button class="btn btn-primary-custom" data-section="videos"><i class="bi bi-youtube me-1"></i> YouTube Videos</button>
+                        <button class="btn btn-outline-custom" data-section="gallery"><i class="bi bi-images me-1"></i> Gallery</button>
+                        <button class="btn btn-outline-custom" data-section="events"><i class="bi bi-calendar-event me-1"></i> Events</button>
+                        <button class="btn btn-outline-custom" data-section="admin-users"><i class="bi bi-person-gear me-1"></i> Admin Users</button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-secondary">Total Videos</small>
+                                        <h4 class="fw-bold mb-0" id="statVideos">0</h4>
+                                    </div>
+                                    <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-youtube"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-secondary">Gallery Images</small>
+                                        <h4 class="fw-bold mb-0" id="statGallery">0</h4>
+                                    </div>
+                                    <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-images"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-secondary">Active Event</small>
+                                        <h4 class="fw-bold mb-0" id="statEvents">0</h4>
+                                    </div>
+                                    <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-calendar-event"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-secondary">Admin Users</small>
+                                        <h4 class="fw-bold mb-0" id="statAdminUsers">0</h4>
+                                    </div>
+                                    <div class="stat-icon bg-info bg-opacity-10 text-info"><i class="bi bi-people"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Videos -->
+                    <div class="row g-3">
+                        <div class="col-lg-12">
+                            <div class="card">
+                                <div class="card-header"><i class="bi bi-youtube me-2 text-danger"></i> Recent Videos</div>
+                                <div class="card-body" id="dashboardRecentVideos">
+                                    <p class="text-secondary mb-0">No videos uploaded yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ============================================ -->
+                <!-- SECTION: VIDEOS                             -->
+                <!-- ============================================ -->
+                <div class="page-section" id="section-videos">
+                    <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 mb-3">
+                        <button class="btn btn-primary-custom" id="addVideoButton"><i class="bi bi-plus-circle me-1"></i> Add Video</button>
+                    </div>
+
+                    <div class="feature-strip mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Video Library</h5>
+                            <p class="mb-0 text-secondary">Add YouTube videos with channel name, description, and date.</p>
+                        </div>
+                        <span class="admin-badge" id="videoCountBadge"><i class="bi bi-play-circle me-1"></i> 0 videos</span>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-youtube me-2 text-danger"></i> Featured Video</div>
+                        <div class="card-body" id="featuredVideoCard"></div>
+                    </div>
+
+                    <div class="row g-3" id="videoGrid"></div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- SECTION: GALLERY                            -->
+                <!-- ============================================ -->
+                <div class="page-section" id="section-gallery">
+                    <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 mb-3">
+                        <button class="btn btn-primary-custom" id="addImageButton"><i class="bi bi-upload me-1"></i> Upload Photos</button>
+                    </div>
+
+                    <div class="feature-strip mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Gallery</h5>
+                            <p class="mb-0 text-secondary">Upload images — no captions or extra fields needed.</p>
+                        </div>
+                        <span class="admin-badge" id="galleryCountBadge"><i class="bi bi-images me-1"></i> 0 images</span>
+                    </div>
+
+                    <div class="row g-3" id="galleryGrid"></div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- SECTION: EVENTS                             -->
+                <!-- ============================================ -->
+                <div class="page-section" id="section-events">
+                    <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 mb-3">
+                        <button class="btn btn-primary-custom" id="addEventButton"><i class="bi bi-plus-circle me-1"></i> Add Event</button>
+                    </div>
+
+                    <div class="feature-strip mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Event Manager</h5>
+                            <p class="mb-0 text-secondary">Only <strong>one</strong> event can be active at a time. Delete the current event to add a new one.</p>
+                        </div>
+                        <span class="admin-badge" id="eventCountBadge"><i class="bi bi-calendar-event me-1"></i> 0 events</span>
+                    </div>
+
+                    <div id="eventLimitNotice" class="event-limit-notice mb-3 d-none">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        You already have an active event. Only <strong>one</strong> event is allowed at a time.
+                        Please delete the current event before adding a new one.
+                    </div>
+
+                    <div class="row g-3" id="eventGrid"></div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- SECTION: ADMIN USERS                        -->
+                <!-- ============================================ -->
+                <div class="page-section" id="section-admin-users">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="search" class="form-control" id="adminSearch" placeholder="Search name or email..." style="max-width:220px" />
+                            <select class="form-select" id="adminStatusFilter" style="max-width:140px">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="active">Active</option>
+                                <option value="suspended">Suspended</option>
+                                <option value="disabled">Disabled</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary-custom" id="inviteAdminBtn"><i class="bi bi-person-plus me-1"></i> Add Editor</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-people me-2"></i> Admin Management</span>
+                            <span class="admin-badge" id="adminUserCountBadge"><i class="bi bi-person-check me-1"></i> 0 admins</span>
+                        </div>
+                        <div class="card-body" id="adminUsersList">
+                            <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- SECTION: AUDIT LOGS                         -->
+                <!-- ============================================ -->
+                <div class="page-section" id="section-audit-logs">
+                    <div class="card">
+                        <div class="card-header"><i class="bi bi-journal-text me-2"></i> Audit Logs</div>
+                        <div class="card-body" id="auditLogsList">
+                            <div class="text-center py-4"><div class="spinner-border"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: VIDEO                                -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold" id="videoModalTitle">Add YouTube Video</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="videoUrl">YouTube URL or ID <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="videoUrl" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
+                        <div id="videoPreview" class="mt-2" style="display:none;">
+                            <img src="" alt="Video preview" style="max-width:100%;height:auto;max-height:180px;border-radius:8px;" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="videoChannel">Channel Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="videoChannel" placeholder="e.g. Pentecostal Faith Ministries" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="videoDescription">Description</label>
+                        <textarea class="form-control" id="videoDescription" rows="2" placeholder="Brief description"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="videoDate">Date <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="videoDate" />
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-outline-custom" data-bs-dismiss="modal" type="button">Cancel</button>
+                    <button class="btn btn-primary-custom" id="saveVideoBtn" type="button">Save Video</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: GALLERY                              -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold">Upload Photos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="galleryFiles">Choose Photos <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="galleryFiles" accept="image/jpeg,image/jpg,image/png,image/webp" multiple />
+                        <small class="text-secondary d-block mt-1">Accepted formats: <strong>JPG, JPEG, PNG, WEBP</strong>. Max size: <strong>8 MB</strong> per image. You can select multiple files.</small>
+                        <div id="galleryPreviews" class="mt-2 d-flex flex-wrap gap-2" style="display:none;"></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-outline-custom" data-bs-dismiss="modal" type="button">Cancel</button>
+                    <button class="btn btn-primary-custom" id="saveGalleryBtn" type="button">Upload Photos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: EVENT (simplified)                   -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold" id="eventModalTitle">Add Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="eventLimitWarning" class="alert alert-warning d-none">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        You already have an event. Only <strong>one</strong> event is allowed at a time.
+                        Please delete the current event before adding a new one.
+                    </div>
+
+                    <!-- Only image upload -->
+                    <div class="mb-3">
+                        <label class="form-label" for="eventImageFile">Event Image <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="eventImageFile" accept="image/jpeg,image/jpg,image/png,image/webp" required />
+                        <small class="text-secondary d-block mt-1">Accepted formats: <strong>JPG, JPEG, PNG, WEBP</strong>. Max size: <strong>8 MB</strong>.</small>
+                        <div id="eventImagePreview" class="mt-2" style="display:none;">
+                            <img src="" alt="Image preview" style="max-width:100%;height:auto;max-height:200px;border-radius:8px;" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-outline-custom" data-bs-dismiss="modal" type="button">Cancel</button>
+                    <button class="btn btn-primary-custom" id="saveEventBtn" type="button">Save Event</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Invite Admin -->
+    <div class="modal fade" id="inviteAdminModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold">Invite Editor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="inviteAdminForm">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-12"><label class="form-label">Full Name</label><input type="text" class="form-control" id="inviteFullName" required /></div>
+                            <div class="col-md-12"><label class="form-label">Email</label><input type="email" class="form-control" id="inviteEmail" required /></div>
+                        </div>
+                        <div class="mt-3 text-muted small">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Editors can manage YouTube Videos, Gallery, and Events, just like a Super Admin.
+                            They just can't invite, edit, or remove other admin accounts.
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom">Send Invitation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit Admin -->
+    <div class="modal fade" id="editAdminModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold">Edit Editor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="editAdminForm">
+                    <input type="hidden" id="editAdminId" />
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-12"><label class="form-label">Full Name</label><input type="text" class="form-control" id="editFullName" required /></div>
+                            <div class="col-md-12"><label class="form-label">Status</label><select class="form-select" id="editStatus"><option value="pending">Pending</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="disabled">Disabled</option></select></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: View Admin -->
+    <div class="modal fade" id="viewAdminModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0"><h5 class="modal-title">Admin Details</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body" id="viewAdminBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS                                     -->
+    <!-- ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/adminpage/js/admin-api.js"></script>
+    <script src="/adminpage/js/admin-management.js"></script>
+
+   <script>
+    // ── HELPER ──
+    const adminMedia = {
+        escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        },
+
+        readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result));
+                reader.onerror = () => reject(new Error('Unable to read file'));
+                reader.readAsDataURL(file);
+            });
+        },
+
+        normalizeYoutubeId(input) {
+            const value = String(input || '').trim();
+            if (!value) return null;
+            if (value.match(/^[a-zA-Z0-9_-]{11}$/)) return value;
+            try {
+                const parsed = new URL(value);
+                const v = parsed.searchParams.get('v');
+                if (v && v.match(/^[a-zA-Z0-9_-]{11}$/)) return v;
+                if (parsed.hostname.includes('youtu.be')) {
+                    const path = parsed.pathname.split('/').filter(Boolean);
+                    if (path.length) {
+                        const id = path[path.length - 1];
+                        if (id.match(/^[a-zA-Z0-9_-]{11}$/)) return id;
+                    }
+                }
+            } catch (_) { /* not a URL */ }
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=)([^&]+)/,
+                /(?:youtu\.be\/)([^?&]+)/,
+                /(?:youtube\.com\/embed\/)([^?&]+)/,
+                /(?:youtube\.com\/v\/)([^?&]+)/,
+                /(?:youtube\.com\/shorts\/)([^?&]+)/,
+                /^([a-zA-Z0-9_-]{11})$/
+            ];
+            for (const p of patterns) {
+                const m = value.match(p);
+                if (m && m[1]) return m[1];
+            }
+            return null;
+        },
+
+        youtubeWatchUrl(id) { return `https://www.youtube.com/watch?v=${id}`; },
+        youtubeThumbnailUrl(id) { return `https://img.youtube.com/vi/${id}/hqdefault.jpg`; },
+
+        formatDateLabel(dateValue) {
+            const d = new Date(dateValue);
+            if (isNaN(d.getTime())) return dateValue;
+            return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        },
+
+        formatTimeLabel(timeValue) {
+            const d = new Date(`2000-01-01T${timeValue}`);
+            if (isNaN(d.getTime())) return timeValue;
+            return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        },
+
+        // ── FILE VALIDATION ──
+        validateImageFile(file) {
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            const maxSize = 8 * 1024 * 1024; // 8 MB
+            if (!allowedTypes.includes(file.type)) {
+                throw new Error(`Invalid file format. Only JPG, PNG, and WEBP are allowed. Received: ${file.type}`);
+            }
+            if (file.size > maxSize) {
+                throw new Error(`File too large. Maximum size is 8 MB. Received: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
+            }
+            return true;
+        },
+
+        validateImageFiles(files) {
+            for (let i = 0; i < files.length; i++) {
+                this.validateImageFile(files[i]);
+            }
+            return true;
+        }
+    };
+
+    // ── API BASE ── (already declared once in admin-api.js — reusing it here
+    // instead of redeclaring avoids a page-breaking "already declared" error)
+    const fetchOpts = { credentials: 'include' };
+
+    // ── DATA ──
+    let videos = [];
+    let galleryItems = [];
+    let events = []; // max 1
+
+    // ── REFERENCES ──
+    const videoGrid = document.getElementById('videoGrid');
+    const featuredVideoCard = document.getElementById('featuredVideoCard');
+    const galleryGrid = document.getElementById('galleryGrid');
+    const eventGrid = document.getElementById('eventGrid');
+
+    // ── MODAL INSTANCES ──
+    const videoModalEl = document.getElementById('videoModal');
+    const galleryModalEl = document.getElementById('galleryModal');
+    const eventModalEl = document.getElementById('eventModal');
+    const videoModal = new bootstrap.Modal(videoModalEl);
+    const galleryModal = new bootstrap.Modal(galleryModalEl);
+    const eventModal = new bootstrap.Modal(eventModalEl);
+
+    // ── VIDEO MODAL ──
+    const videoUrlInput = document.getElementById('videoUrl');
+    const videoChannelInput = document.getElementById('videoChannel');
+    const videoDescriptionInput = document.getElementById('videoDescription');
+    const videoDateInput = document.getElementById('videoDate');
+    const videoPreview = document.getElementById('videoPreview');
+    const videoPreviewImg = videoPreview.querySelector('img');
+    let editingVideoId = null;
+
+    // ── GALLERY MODAL ──
+    const galleryFilesInput = document.getElementById('galleryFiles');
+    const galleryPreviews = document.getElementById('galleryPreviews');
+
+    // ── EVENT MODAL (simplified) ──
+    const eventImageFileInput = document.getElementById('eventImageFile');
+    const eventImagePreview = document.getElementById('eventImagePreview');
+    const eventImagePreviewImg = eventImagePreview.querySelector('img');
+    const eventLimitWarning = document.getElementById('eventLimitWarning');
+    const eventLimitNotice = document.getElementById('eventLimitNotice');
+    let editingEventId = null;
+
+    // ── DASHBOARD REFS ──
+    const statVideos = document.getElementById('statVideos');
+    const statGallery = document.getElementById('statGallery');
+    const statEvents = document.getElementById('statEvents');
+    const statAdminUsers = document.getElementById('statAdminUsers');
+    const dashboardRecentVideos = document.getElementById('dashboardRecentVideos');
+
+    // ── ADMIN USERS (managed by admin-management.js) ──
+
+    // ── SECTION NAVIGATION ──
+    const sections = {
+        dashboard: document.getElementById('section-dashboard'),
+        videos: document.getElementById('section-videos'),
+        gallery: document.getElementById('section-gallery'),
+        events: document.getElementById('section-events'),
+        'admin-users': document.getElementById('section-admin-users'),
+        'audit-logs': document.getElementById('section-audit-logs'),
+    };
+
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+
+    const sectionTitles = {
+        dashboard: { title: 'Dashboard', sub: 'Overview of ministry content and shortcuts.' },
+        videos: { title: 'YouTube Videos', sub: 'Manage sermon recordings and ministry uploads.' },
+        gallery: { title: 'Photo Gallery', sub: 'Show church services, fellowship moments, and ministry highlights.' },
+        events: { title: 'Events', sub: 'Plan services, conferences, and ministry gatherings.' },
+        'admin-users': { title: 'Admin Users', sub: 'Invite and manage admin accounts with role-based permissions.' },
+        'audit-logs': { title: 'Audit Logs', sub: 'Track all admin actions and system activity.' },
+    };
+
+    function showSection(name) {
+        Object.keys(sections).forEach(key => sections[key].classList.remove('active'));
+        if (sections[name]) sections[name].classList.add('active');
+
+        document.querySelectorAll('#sidebarNav .nav-link').forEach(link => {
+            link.classList.remove('active');
+            if (link.dataset.section === name) link.classList.add('active');
+        });
+
+        const info = sectionTitles[name] || sectionTitles.dashboard;
+        pageTitle.innerHTML = `${info.title} <small>${info.sub.split('.')[0] || ''}</small>`;
+        pageSubtitle.textContent = info.sub;
+
+        if (name === 'admin-users') loadAdmins();
+        if (name === 'audit-logs') loadAuditLogs();
+
+        updateAllCounters();
+    }
+    window.showSection = showSection;
+
+    // ── SIDEBAR CLICKS ──
+    document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const section = this.dataset.section;
+            if (section) showSection(section);
+        });
+    });
+
+    // Quick action buttons
+    document.querySelectorAll('[data-section]').forEach(el => {
+        el.addEventListener('click', function(e) {
+            const section = this.dataset.section;
+            if (section && sections[section]) {
+                e.preventDefault();
+                showSection(section);
+            }
+        });
+    });
+
+    // ── LOGOUT ──
+    document.getElementById('logoutLink').addEventListener('click', async function(e) {
+        e.preventDefault();
+        if (!confirm('Are you sure you want to logout?')) return;
+        try {
+            await AdminAPI.logout();
+        } catch (_) {}
+        window.location.href = '/adminpage/login';
+    });
+
+    // ── UPDATE COUNTERS ──
+    function updateAllCounters() {
+        const total = videos.length + galleryItems.length + events.length;
+        document.getElementById('contentCountBadge').innerHTML =
+            `<i class="bi bi-database me-1"></i> ${total} items`;
+
+        statVideos.textContent = videos.length;
+        statGallery.textContent = galleryItems.length;
+        statEvents.textContent = events.length;
+
+        document.getElementById('videoCountBadge').innerHTML =
+            `<i class="bi bi-play-circle me-1"></i> ${videos.length} videos`;
+        document.getElementById('galleryCountBadge').innerHTML =
+            `<i class="bi bi-images me-1"></i> ${galleryItems.length} images`;
+        document.getElementById('eventCountBadge').innerHTML =
+            `<i class="bi bi-calendar-event me-1"></i> ${events.length} events`;
+
+        if (eventLimitNotice) {
+            if (events.length > 0) {
+                eventLimitNotice.classList.remove('d-none');
+            } else {
+                eventLimitNotice.classList.add('d-none');
+            }
+        }
+
+        updateDashboardRecentVideos();
+    }
+
+    function updateDashboardRecentVideos() {
+        if (!dashboardRecentVideos) return;
+        if (!videos.length) {
+            dashboardRecentVideos.innerHTML = '<p class="text-secondary mb-0">No videos uploaded yet.</p>';
+            return;
+        }
+
+        const recent = videos.slice(0, 5);
+        dashboardRecentVideos.innerHTML = recent.map(v => {
+            const vid = adminMedia.normalizeYoutubeId(v.videoUrl);
+            return `
+                    <div class="recent-video-item">
+                        <div class="recent-video-thumb">
+                            <img src="${adminMedia.youtubeThumbnailUrl(vid)}" alt="${adminMedia.escapeHtml(v.title)}" />
+                        </div>
+                        <div class="recent-video-info">
+                            <h6>${adminMedia.escapeHtml(v.title)}</h6>
+                            <small>${adminMedia.escapeHtml(v.channel)} · ${adminMedia.escapeHtml(v.date)}</small>
+                        </div>
+                        <a href="${adminMedia.youtubeWatchUrl(vid)}" target="_blank" rel="noopener" class="btn btn-outline-custom btn-sm">Watch</a>
+                    </div>
+                `;
+        }).join('');
+    }
+
+    // ═══════════════════════════════════════════════
+    //  RATE LIMIT + LOADING HELPER
+    // ═══════════════════════════════════════════════
+
+    function setButtonLoading(buttonId, loading, customText = null) {
+        const btn = document.getElementById(buttonId);
+        if (!btn) return;
+        if (loading) {
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> ${customText || 'Saving...'}`;
+        } else {
+            btn.disabled = false;
+            const labels = {
+                saveVideoBtn: 'Save Video',
+                saveGalleryBtn: 'Upload Photos',
+                saveEventBtn: 'Save Event'
+            };
+            btn.innerHTML = labels[buttonId] || 'Save';
+        }
+    }
+
+    function withRateLimit(fn, buttonId, cooldownMs = 3000, loadingText = null) {
+        let lastClick = 0;
+        let isRunning = false;
+        return async function(...args) {
+            if (isRunning) return;
+            const now = Date.now();
+            if (now - lastClick < cooldownMs) {
+                // Briefly show a feedback
+                const btn = document.getElementById(buttonId);
+                if (btn) {
+                    const original = btn.innerHTML;
+                    btn.innerHTML = '⏳ Please wait...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerHTML = original;
+                        btn.disabled = false;
+                    }, 1500);
+                }
+                return;
+            }
+            lastClick = now;
+            isRunning = true;
+            setButtonLoading(buttonId, true, loadingText);
+            try {
+                await fn.apply(this, args);
+            } catch (error) {
+                console.error(error);
+                const msg = error.message || 'Operation failed.';
+                if (window.AdminAPI && AdminAPI.showToast) AdminAPI.showToast(msg, 'error');
+                else alert(msg);
+            } finally {
+                isRunning = false;
+                setTimeout(() => {
+                    setButtonLoading(buttonId, false);
+                }, 500);
+            }
+        };
+    }
+
+    // ═══════════════════════════════════════════════
+    //  VIDEOS — MONGODB BACKEND
+    // ═══════════════════════════════════════════════
+
+    async function fetchVideos() {
+        try {
+            const res = await fetch(`${API_BASE}/api/videos`, fetchOpts);
+            const data = await res.json();
+            videos = data.videos || [];
+            renderVideos();
+        } catch (err) {
+            console.error('Failed to load videos:', err);
+            featuredVideoCard.innerHTML = `
+                    <div class="text-danger small">
+                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        Couldn't load videos right now. Please check your internet connection and refresh the page.
+                    </div>
+                `;
+            videoGrid.innerHTML = '';
+            updateAllCounters();
+        }
+    }
+
+    async function saveVideoToBackend(videoData) {
+        const isEdit = !!videoData.id;
+        const url = isEdit ? `${API_BASE}/api/videos/${videoData.id}` : `${API_BASE}/api/videos`;
+        const method = isEdit ? 'PUT' : 'POST';
+        const body = { ...videoData };
+        delete body.id;
+
+        const res = await fetch(url, {
+            method,
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Failed to save video');
+        return result;
+    }
+
+    async function deleteVideoFromBackend(id) {
+        const res = await fetch(`${API_BASE}/api/videos/${id}`, { method: 'DELETE', credentials: 'include' });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Failed to delete video');
+        return result;
+    }
+
+    function renderVideos() {
+        if (!videos.length) {
+            featuredVideoCard.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-youtube"></i>
+                        <h6>No videos yet</h6>
+                        <p class="text-secondary mb-0">Click "Add Video" to upload your first YouTube video.</p>
+                    </div>
+                `;
+            videoGrid.innerHTML = '';
+            updateAllCounters();
+            return;
+        }
+
+        const featured = videos[0];
+        const fid = adminMedia.normalizeYoutubeId(featured.videoUrl);
+        featuredVideoCard.innerHTML = `
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-5">
+                        <a href="${adminMedia.youtubeWatchUrl(fid)}" target="_blank" rel="noopener">
+                            <div class="video-wrapper">
+                                <img src="${adminMedia.youtubeThumbnailUrl(fid)}" alt="${adminMedia.escapeHtml(featured.title)}" />
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-7">
+                        <h6 class="fw-semibold mb-1">${adminMedia.escapeHtml(featured.title)}</h6>
+                        <small class="text-secondary d-block mb-2"><i class="bi bi-person me-1"></i> ${adminMedia.escapeHtml(featured.channel)}</small>
+                        <p class="text-secondary mb-2">${adminMedia.escapeHtml(featured.description)}</p>
+                        <small class="text-secondary d-block mb-3"><i class="bi bi-calendar me-1"></i> ${adminMedia.escapeHtml(featured.date)}</small>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-primary-custom btn-sm" onclick="editVideo('${featured._id}')">Edit</button>
+                            <button class="btn btn-danger-custom btn-sm" onclick="deleteVideo('${featured._id}')"><i class="bi bi-trash"></i> Delete</button>
+                            <a class="btn btn-outline-custom btn-sm" href="${adminMedia.youtubeWatchUrl(fid)}" target="_blank" rel="noopener">Watch</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        const remaining = videos.slice(1);
+        videoGrid.innerHTML = remaining.map(v => {
+            const vid = adminMedia.normalizeYoutubeId(v.videoUrl);
+            return `
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <a href="${adminMedia.youtubeWatchUrl(vid)}" target="_blank" rel="noopener">
+                                <img src="${adminMedia.youtubeThumbnailUrl(vid)}" alt="${adminMedia.escapeHtml(v.title)}" class="card-img-top" style="height:200px;object-fit:cover;" />
+                            </a>
+                            <div class="card-body">
+                                <h6 class="fw-semibold mb-1">${adminMedia.escapeHtml(v.title)}</h6>
+                                <small class="text-secondary d-block mb-1"><i class="bi bi-person me-1"></i> ${adminMedia.escapeHtml(v.channel)}</small>
+                                <p class="small text-secondary mb-2">${adminMedia.escapeHtml(v.description)}</p>
+                                <small class="text-secondary d-block"><i class="bi bi-calendar me-1"></i> ${adminMedia.escapeHtml(v.date)}</small>
+                                <div class="mt-3 d-flex gap-2">
+                                    <button class="btn btn-primary-custom btn-sm flex-grow-1" onclick="editVideo('${v._id}')">Edit</button>
+                                    <button class="btn btn-danger-custom btn-sm flex-grow-1" onclick="deleteVideo('${v._id}')"><i class="bi bi-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        }).join('');
+
+        updateAllCounters();
+    }
+
+    function openVideoModal(video = null) {
+        editingVideoId = video ? video._id : null;
+        document.getElementById('videoModalTitle').textContent = video ? 'Edit YouTube Video' : 'Add YouTube Video';
+        videoUrlInput.value = video ? video.videoUrl : '';
+        videoChannelInput.value = video ? video.channel : '';
+        videoDescriptionInput.value = video ? video.description : '';
+        videoDateInput.value = video ? (video.dateRaw || '') : '';
+        videoPreview.style.display = 'none';
+        if (video && video.videoUrl) {
+            const id = adminMedia.normalizeYoutubeId(video.videoUrl);
+            if (id) {
+                videoPreviewImg.src = adminMedia.youtubeThumbnailUrl(id);
+                videoPreview.style.display = 'block';
+            }
+        }
+        videoModal.show();
+    }
+
+    // ── SAVE VIDEO (with rate limit + loading) ──
+    const saveVideoWithLimit = withRateLimit(async function() {
+        const url = videoUrlInput.value.trim();
+        const channel = videoChannelInput.value.trim();
+        const description = videoDescriptionInput.value.trim();
+        const date = videoDateInput.value;
+
+        const videoId = adminMedia.normalizeYoutubeId(url);
+        if (!videoId) { throw new Error('Please enter a valid YouTube URL or video ID.'); }
+        if (!channel) { throw new Error('Please enter a channel name.'); }
+        if (!date) { throw new Error('Please select a date.'); }
+
+        const title = `Video from ${channel}`;
+        const videoData = {
+            title: title,
+            videoUrl: adminMedia.youtubeWatchUrl(videoId),
+            channel: channel,
+            description: description,
+            date: adminMedia.formatDateLabel(date),
+            dateRaw: date
+        };
+        if (editingVideoId) videoData.id = editingVideoId;
+
+        await saveVideoToBackend(videoData);
+        await fetchVideos();
+        videoModal.hide();
+    }, 'saveVideoBtn', 3000, 'Saving Video...');
+
+    window.editVideo = function(id) {
+        const v = videos.find(x => x._id === id);
+        if (v) openVideoModal(v);
+    };
+
+    // ── DELETE VIDEO (with optimistic update + 404 handling) ──
+window.deleteVideo = async function(id) {
+    if (!confirm('Are you sure you want to delete this video?')) return;
+
+    // 1. Optimistically remove from local array and re-render
+    const videoIndex = videos.findIndex(v => v._id === id);
+    if (videoIndex > -1) {
+        videos.splice(videoIndex, 1);
+        renderVideos();
+        updateAllCounters();
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/api/videos/${id}`, {
+            method: 'DELETE',
+            credentials: 'include',
+        });
+
+        if (res.status === 404) {
+            // Video already gone – just refresh from server to be safe
+            console.log('Video already deleted on server, refreshing list...');
+            await fetchVideos();
+            return;
+        }
+
+        if (!res.ok) {
+            const text = await res.text();
+            throw new Error(`Delete failed (${res.status}): ${text.substring(0, 80)}`);
+        }
+
+        // Success – refresh from server to get the latest list
+        await fetchVideos();
+    } catch (err) {
+        console.error('Delete video error:', err);
+        // Re-fetch to restore correct state if anything went wrong
+        await fetchVideos();
+        if (window.AdminAPI && AdminAPI.showToast) AdminAPI.showToast('Could not remove this video. Please check your connection and try again.', 'error');
+        else alert('Could not remove this video. Please check your connection and try again.');
+    }
+};
+
+
+
+    videoUrlInput.addEventListener('input', function() {
+        const id = adminMedia.normalizeYoutubeId(this.value);
+        if (id) {
+            videoPreviewImg.src = adminMedia.youtubeThumbnailUrl(id);
+            videoPreview.style.display = 'block';
+        } else {
+            videoPreview.style.display = 'none';
+        }
+    });
+
+    // ═══════════════════════════════════════════════
+    //  GALLERY (Cloudinary)
+    // ═══════════════════════════════════════════════
+
+    async function fetchGallery() {
+        try {
+            const res = await fetch(`${API_BASE}/api/gallery`, fetchOpts);
+            if (!res.ok) throw new Error('Failed to fetch gallery');
+            const data = await res.json();
+            galleryItems = data.images || [];
+            renderGallery();
+        } catch (err) {
+            console.error(err);
+            galleryItems = [];
+            renderGallery();
+        }
+    }
+
+    function renderGallery() {
+        if (!galleryItems.length) {
+            galleryGrid.innerHTML = `
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="bi bi-images"></i>
+                        <h6>No photos yet</h6>
+                        <p class="text-secondary mb-0">Click "Upload Photos" to add images to the gallery.</p>
+                    </div>
+                </div>
+            `;
+            updateAllCounters();
+            return;
+        }
+
+        galleryGrid.innerHTML = galleryItems.map(item => `
+            <div class="col-md-3 col-sm-4 col-6">
+                <div class="card h-100">
+                    <a href="${item.src}" target="_blank" rel="noopener" class="gallery-item d-block">
+                        <img src="${item.src}" alt="Gallery image" loading="lazy" />
+                        <div class="overlay"><i class="bi bi-eye"></i></div>
+                    </a>
+                    <div class="card-body p-3">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger-custom btn-sm flex-grow-1" onclick="deleteGalleryItem('${item._id}')">
+                                <i class="bi bi-trash me-1"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        updateAllCounters();
+    }
+
+    function openGalleryModal() {
+        galleryFilesInput.value = '';
+        galleryPreviews.innerHTML = '';
+        galleryPreviews.style.display = 'none';
+        galleryModal.show();
+    }
+
+    galleryFilesInput.addEventListener('change', async function() {
+        galleryPreviews.innerHTML = '';
+        const files = Array.from(this.files || []);
+        if (files.length) {
+            try {
+                adminMedia.validateImageFiles(files);
+                galleryPreviews.style.display = 'flex';
+                for (const file of files) {
+                    const dataUrl = await adminMedia.readFileAsDataUrl(file);
+                    const img = document.createElement('img');
+                    img.src = dataUrl;
+                    img.alt = 'Preview';
+                    img.style.cssText = 'width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #eaf1ff;';
+                    galleryPreviews.appendChild(img);
+                }
+            } catch (err) {
+                if (window.AdminAPI && AdminAPI.showToast) AdminAPI.showToast(err.message, 'error');
+                else alert(err.message);
+                this.value = '';
+                galleryPreviews.style.display = 'none';
+            }
+        } else {
+            galleryPreviews.style.display = 'none';
+        }
+    });
+
+    // ── SAVE GALLERY (with rate limit + loading) ──
+    const saveGalleryWithLimit = withRateLimit(async function() {
+        const fileInput = document.getElementById('galleryFiles');
+        const files = fileInput.files;
+        if (!files || files.length === 0) {
+            throw new Error('Please select at least one photo to upload.');
+        }
+
+        // Validate all files
+        adminMedia.validateImageFiles(files);
+
+        const formData = new FormData();
+        for (let i = 0; i < files.length; i++) {
+            formData.append('images', files[i]);
+        }
+
+        const res = await fetch(`${API_BASE}/api/gallery`, {
+            method: 'POST',
+            credentials: 'include',
+            body: formData,
+        });
+        if (!res.ok) {
+            const text = await res.text();
+            let friendly = 'Could not upload these photos. Please check the file size and format, then try again.';
+            try { const parsed = JSON.parse(text); if (parsed.message) friendly = parsed.message; } catch (_) { /* not JSON, use friendly default */ }
+            throw new Error(friendly);
+        }
+        const data = await res.json();
+        // The upload endpoint only returns the newly-added images, not the
+        // whole gallery — so prepend them onto the existing list instead of
+        // overwriting it. Overwriting was making every previously-uploaded
+        // photo vanish from view until the page was refreshed (which re-ran
+        // fetchGallery() and pulled the full list back from the server).
+        const newImages = data.images || [];
+        galleryItems = [...newImages, ...galleryItems];
+        renderGallery();
+        galleryModal.hide();
+        fileInput.value = '';
+        galleryPreviews.innerHTML = '';
+        galleryPreviews.style.display = 'none';
+    }, 'saveGalleryBtn', 3000, 'Uploading...');
+
+    window.deleteGalleryItem = async function(id) {
+    if (!confirm('Delete this image?')) return;
+
+    // Optimistically remove
+    const index = galleryItems.findIndex(item => item._id === id);
+    if (index > -1) {
+        galleryItems.splice(index, 1);
+        renderGallery();
+        updateAllCounters();
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/api/gallery/${id}`, {
+            method: 'DELETE',
+            credentials: 'include',
+        });
+
+        if (res.status === 404) {
+            console.log('Image already deleted on server, refreshing...');
+            await fetchGallery();
+            return;
+        }
+
+        if (!res.ok) {
+            const text = await res.text();
+            throw new Error(`Delete failed (${res.status}): ${text.substring(0, 80)}`);
+        }
+
+        await fetchGallery();
+    } catch (err) {
+        console.error('Delete gallery error:', err);
+        await fetchGallery();
+        if (window.AdminAPI && AdminAPI.showToast) AdminAPI.showToast('Could not remove this photo. Please check your connection and try again.', 'error');
+        else alert('Could not remove this photo. Please check your connection and try again.');
+    }
+};
+    // ═══════════════════════════════════════════════
+    //  EVENTS (Cloudinary – single event)
+    // ═══════════════════════════════════════════════
+
+    async function fetchEvents() {
+        try {
+            const res = await fetch(`${API_BASE}/api/events`, fetchOpts);
+            if (!res.ok) throw new Error('Failed to fetch event');
+            const data = await res.json();
+            events = data.event ? [data.event] : [];
+            renderEvents();
+        } catch (err) {
+            console.error(err);
+            events = [];
+            renderEvents();
+        }
+    }
+
+    function renderEvents() {
+        if (!events.length) {
+            eventGrid.innerHTML = `
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="bi bi-calendar-event"></i>
+                        <h6>No event scheduled</h6>
+                        <p class="text-secondary mb-0">Click "Add Event" to upload an event image.<br>
+                        <small class="text-muted">Only <strong>one</strong> event can be active at a time.</small></p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('addEventButton').disabled = false;
+            updateAllCounters();
+            return;
+        }
+
+        const e = events[0];
+        eventGrid.innerHTML = `
+            <div class="col-lg-8 mx-auto">
+                <div class="event-card">
+                    ${e.image ? `<img src="${e.image}" alt="Event image" />` : ''}
+                    <div class="mt-3 d-flex justify-content-end gap-2">
+                        <button class="btn btn-primary-custom btn-sm" onclick="editEvent('${e._id}')">Edit</button>
+                        <button class="btn btn-danger-custom btn-sm" onclick="deleteEvent('${e._id}')">
+                            <i class="bi bi-trash me-1"></i> Delete Event
+                        </button>
+                    </div>
+                    <div class="mt-2 text-muted small">
+                        <i class="bi bi-info-circle"></i> Only one event can be active at a time.
+                        Delete this event to add a new one.
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('addEventButton').disabled = true;
+        updateAllCounters();
+    }
+
+    function openEventModal(event = null) {
+        if (events.length > 0 && (event === null || event._id !== events[0]._id)) {
+            eventLimitWarning.classList.remove('d-none');
+            document.querySelectorAll('#eventModal .modal-body input').forEach(el => el.disabled = true);
+            document.getElementById('saveEventBtn').disabled = true;
+        } else {
+            eventLimitWarning.classList.add('d-none');
+            document.querySelectorAll('#eventModal .modal-body input').forEach(el => el.disabled = false);
+            document.getElementById('saveEventBtn').disabled = false;
+        }
+
+        editingEventId = event ? event._id : null;
+        document.getElementById('eventModalTitle').textContent = event ? 'Edit Event' : 'Add Event';
+        eventImageFileInput.value = '';
+        eventImagePreview.style.display = 'none';
+
+        if (event && event.image) {
+            eventImagePreviewImg.src = event.image;
+            eventImagePreview.style.display = 'block';
+        }
+
+        eventModal.show();
+    }
+
+    eventImageFileInput.addEventListener('change', async function() {
+        const file = this.files && this.files[0];
+        if (file) {
+            try {
+                adminMedia.validateImageFile(file);
+                const dataUrl = await adminMedia.readFileAsDataUrl(file);
+                eventImagePreviewImg.src = dataUrl;
+                eventImagePreview.style.display = 'block';
+            } catch (err) {
+                if (window.AdminAPI && AdminAPI.showToast) AdminAPI.showToast(err.message, 'error');
+                else alert(err.message);
+                this.value = '';
+                eventImagePreview.style.display = 'none';
+            }
+        } else {
+            eventImagePreview.style.display = 'none';
+        }
+    });
+
+    // ── SAVE EVENT (with rate limit + loading) ──
+    const saveEventWithLimit = withRateLimit(async function() {
+        const fileInput = document.getElementById('eventImageFile');
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+            throw new Error('Please select an image for the event.');
+        }
+
+        adminMedia.validateImageFile(file);
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        const res = await fetch(`${API_BASE}/api/events`, {
+            method: 'POST',
+            credentials: 'include',
+            body: formData,
+        });
+        if (!res.ok) {
+            const text = await res.text();
+            let friendly = 'Could not upload the event image. Please check the file size and format, then try again.';
+            try { const parsed = JSON.parse(text); if (parsed.message) friendly = parsed.message; } catch (_) { /* not JSON, use friendly default */ }
+            throw new Error(friendly);
+        }
+        const data = await res.json();
+        events = data.event ? [data.event] : [];
+        renderEvents();
+        eventModal.hide();
+        fileInput.value = '';
+        eventImagePreview.style.display = 'none';
+    }, 'saveEventBtn', 3000, 'Uploading Event...');
+
+    window.deleteEvent = async function(id) {
+    if (!confirm('Are you sure you want to delete this event?')) return;
+
+    // Optimistically clear the event
+    events = [];
+    renderEvents();
+    document.getElementById('addEventButton').disabled = false;
+    updateAllCounters();
+
+    try {
+        const res = await fetch(`${API_BASE}/api/events/${id}`, {
+            method: 'DELETE',
+            credentials: 'include',
+        });
+
+        if (res.status === 404) {
+            console.log('Event already deleted on server, refreshing...');
+            await fetchEvents();
+            return;
+        }
+
+        if (!res.ok) {
+            const text = await res.text();
+            throw new Error(`Delete failed (${res.status}): ${text.substring(0, 80)}`);
+        }
+
+        await fetchEvents();
+    } catch (err) {
+        console.error('Delete event error:', err);
+        await fetchEvents();
+        if (window.AdminAPI && AdminAPI.showToast) AdminAPI.showToast('Could not remove this event. Please check your connection and try again.', 'error');
+        else alert('Could not remove this event. Please check your connection and try again.');
+    }
+};
+    window.editEvent = function(id) {
+        const e = events.find(x => x._id === id);
+        if (e) {
+            eventImagePreviewImg.src = e.image;
+            eventImagePreview.style.display = 'block';
+            editingEventId = e._id;
+            document.getElementById('eventModalTitle').textContent = 'Edit Event';
+            document.getElementById('saveEventBtn').disabled = false;
+            eventLimitWarning.classList.add('d-none');
+            eventModal.show();
+        }
+    };
+
+    // ═══════════════════════════════════════════════
+    //  MODAL CLEANUP (prevents frozen UI after close)
+    // ═══════════════════════════════════════════════
+    function cleanupModalState() {
+        document.body.classList.remove('modal-open');
+        document.body.style.removeProperty('overflow');
+        document.body.style.removeProperty('padding-right');
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+    }
+    [videoModalEl, galleryModalEl, eventModalEl,
+     document.getElementById('inviteAdminModal'),
+     document.getElementById('editAdminModal'),
+     document.getElementById('viewAdminModal')
+    ].filter(Boolean).forEach(el => {
+        el.addEventListener('hidden.bs.modal', cleanupModalState);
+    });
+    // Clear any stale backdrop state left by interrupted sessions
+    cleanupModalState();
+    window.addEventListener('focus', () => {
+        if (!document.querySelector('.modal.show')) cleanupModalState();
+    });
+
+    // ═══════════════════════════════════════════════
+    //  BUTTON BINDINGS (with rate-limited versions)
+    // ═══════════════════════════════════════════════
+
+    document.getElementById('addVideoButton').addEventListener('click', () => openVideoModal());
+    document.getElementById('saveVideoBtn').addEventListener('click', saveVideoWithLimit);
+
+    document.getElementById('addImageButton').addEventListener('click', () => openGalleryModal());
+    document.getElementById('saveGalleryBtn').addEventListener('click', saveGalleryWithLimit);
+
+    document.getElementById('addEventButton').addEventListener('click', () => {
+        if (events.length > 0) {
+            const msg = 'Only one upcoming event can be shown at a time. Delete the current event first, then add the new one.';
+            if (window.AdminAPI && AdminAPI.showToast) AdminAPI.showToast(msg, 'error');
+            else alert(msg);
+            return;
+        }
+        openEventModal();
+    });
+    document.getElementById('saveEventBtn').addEventListener('click', saveEventWithLimit);
+
+    // ── CLEANUP ON MODAL HIDE ──
+    videoModalEl.addEventListener('hidden.bs.modal', () => {
+        videoPreview.style.display = 'none';
+    });
+    galleryModalEl.addEventListener('hidden.bs.modal', () => {
+        galleryPreviews.innerHTML = '';
+        galleryPreviews.style.display = 'none';
+    });
+    eventModalEl.addEventListener('hidden.bs.modal', () => {
+        eventImagePreview.style.display = 'none';
+        eventLimitWarning.classList.add('d-none');
+        document.querySelectorAll('#eventModal .modal-body input').forEach(el => el.disabled = false);
+        document.getElementById('saveEventBtn').disabled = false;
+    });
+
+    // ── INIT ──
+    const today = new Date().toISOString().split('T')[0];
+    videoDateInput.value = today;
+
+    (async function initDashboard() {
+        const admin = await requireAuth();
+        if (!admin) return; // requireAuth() already redirects to /adminpage/login
+
+        // Auth confirmed — reveal the dashboard and load its content
+        document.getElementById('authGate').classList.add('is-hidden');
+        document.getElementById('pageShell').classList.add('is-ready');
+
+        await initAdminManagement(admin);
+        if (typeof setupContentPermissions === 'function') setupContentPermissions(admin);
+
+        fetchVideos();
+        fetchGallery();
+        fetchEvents();
+        showSection('dashboard');
+    })();
+
+    // Re-check the session whenever the page is restored from the browser's
+    // back/forward cache (e.g. clicking "back" after logging out) so a
+    // logged-out user can never see a stale, cached copy of the dashboard.
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            document.getElementById('pageShell').classList.remove('is-ready');
+            document.getElementById('authGate').classList.remove('is-hidden');
+            requireAuth().then(function (admin) {
+                if (!admin) return;
+                document.getElementById('authGate').classList.add('is-hidden');
+                document.getElementById('pageShell').classList.add('is-ready');
+            });
+        }
+    });
+</script>
+</body>
+</html>
