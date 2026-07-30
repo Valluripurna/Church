@@ -285,6 +285,61 @@ p { color: var(--secondary-text); margin: 0 0 16px; }
   min-height: 46vh;
 }
 
+/* Home image carousel */
+.home-carousel-section {
+  padding-top: 72px;
+}
+.photo-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.86), rgba(238,245,255,0.96));
+  box-shadow: var(--shadow-lg);
+}
+.photo-carousel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(201,162,39,0.10), transparent 42%), radial-gradient(circle at bottom right, rgba(74,125,255,0.10), transparent 38%);
+  pointer-events: none;
+}
+.photo-carousel-track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: photo-scroll 34s linear infinite;
+}
+.photo-carousel:hover .photo-carousel-track {
+  animation-play-state: paused;
+}
+.photo-carousel-item {
+  width: clamp(240px, 22vw, 340px);
+  aspect-ratio: 3 / 4;
+  flex: 0 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--white);
+}
+.photo-carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-carousel-section .section-head {
+  margin-bottom: 30px;
+}
+.home-carousel-section .photo-carousel {
+  padding: 22px;
+}
+@keyframes photo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 .fade-in-up {
   opacity: 0;
   transform: translateY(24px);
@@ -356,6 +411,7 @@ section { padding: 96px 0; }
 }
 
 /* Core values grid */
+.value-list { display: grid; gap: 18px; }
 .value-card {
   display: flex;
   gap: 16px;
@@ -399,6 +455,7 @@ table.foundation-table tr:last-child td, table.foundation-table tr:last-child th
 
 /* Leadership */
 .leader-card { text-align: center; }
+.leader-card.no-photo { padding-top: 34px; }
 .leader-photo {
   width: 100%;
   aspect-ratio: 1/1;

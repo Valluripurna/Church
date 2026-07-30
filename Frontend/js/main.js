@@ -37,20 +37,6 @@ document.addEventListener('DOMContentLoaded', function () {
     revealEls.forEach(function (el) { el.classList.add('in-view'); });
   }
 
-  /* ---------- Hero background slideshow (fade cycle) ---------- */
-  var slideWrap = document.querySelector('.hero-slides');
-  if (slideWrap) {
-    var slides = slideWrap.querySelectorAll('.hero-slide');
-    if (slides.length > 1) {
-      var current = 0;
-      setInterval(function () {
-        slides[current].classList.remove('is-active');
-        current = (current + 1) % slides.length;
-        slides[current].classList.add('is-active');
-      }, 5000);
-    }
-  }
-
   /* ---------- Gallery lightbox ---------- */
   var lightbox = document.querySelector('.lightbox');
   if (lightbox) {
