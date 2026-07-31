@@ -802,3 +802,45 @@ table.foundation-table tr:last-child td, table.foundation-table tr:last-child th
   text-align: center;
   border-top: 1px solid #eef2f7;
 }
+
+/* ---------- Justified body copy ---------- */
+main section p,
+.mv-card p,
+.value-card p,
+.card p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: manual;
+}
+
+.section-head p {
+  text-align: justify;
+  text-align-last: center;
+}
+
+.hero p.lead,
+.leader-card p,
+.ministry-card p,
+.cta-banner p,
+.schedule-item .sub,
+.text-center p,
+.footer-col p {
+  text-align: center;
+  text-align-last: auto;
+  hyphens: manual;
+}
+
+.footer-col p { text-align: left; }
+.schedule-item .sub { text-align: left; }
+
+@media (max-width: 640px) {
+  main section p,
+  .section-head p,
+  .mv-card p,
+  .value-card p,
+  .card p {
+    text-align: left;
+    text-align-last: auto;
+    hyphens: manual;
+  }
+}
