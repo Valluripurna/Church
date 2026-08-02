@@ -44,7 +44,7 @@ async function sendMail({ to, subject, html }) {
 }
 
 function inviteEmailHtml(fullName, token) {
-  const link = `${baseUrl()}/adminpage/activate?token=${token}`;
+  const link = `${baseUrl()}/adminpage/activate?token=${encodeURIComponent(token)}`;
   return `
     <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;">
       <h2 style="color:#1a73e8;">You're Invited to Become an Admin</h2>
@@ -52,23 +52,27 @@ function inviteEmailHtml(fullName, token) {
       <p>You have been invited as an Admin for the Church Admin Panel.</p>
       <p>Click the button below to activate your account.</p>
       <p style="text-align:center;margin:32px 0;">
-        <a href="${link}" style="background:#4285f4;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;">Activate Account</a>
+        <a href="${link}" style="background:#4285f4;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Activate Account</a>
       </p>
+      <p style="color:#666;font-size:14px;">Or copy and paste this link into your browser:</p>
+      <p style="word-break:break-all;font-size:13px;"><a href="${link}">${link}</a></p>
       <p style="color:#666;font-size:14px;">This invitation expires in 24 hours.</p>
       <p style="color:#666;font-size:14px;">If you were not expecting this invitation, you can safely ignore this email.</p>
     </div>`;
 }
 
 function resetPasswordEmailHtml(fullName, token) {
-  const link = `${baseUrl()}/adminpage/reset-password?token=${token}`;
+  const link = `${baseUrl()}/adminpage/reset-password?token=${encodeURIComponent(token)}`;
   return `
     <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;">
       <h2 style="color:#1a73e8;">Reset Your Password</h2>
       <p>Hello ${fullName},</p>
       <p>We received a request to reset your admin account password.</p>
       <p style="text-align:center;margin:32px 0;">
-        <a href="${link}" style="background:#4285f4;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;">Reset Password</a>
+        <a href="${link}" style="background:#4285f4;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Reset Password</a>
       </p>
+      <p style="color:#666;font-size:14px;">Or copy and paste this link into your browser:</p>
+      <p style="word-break:break-all;font-size:13px;"><a href="${link}">${link}</a></p>
       <p style="color:#666;font-size:14px;">This link expires in 1 hour.</p>
       <p style="color:#666;font-size:14px;">If you did not request this, you can safely ignore this email.</p>
     </div>`;

@@ -19,7 +19,7 @@ function submitContact(req, res) {
     email: String(email).trim(),
     phone: phone ? String(phone).trim() : "",
     message: String(message).trim(),
-    subject: subject ? String(subject).trim() : "New Message from Pentecostal Faith Ministries",
+    subject: subject ? String(subject).trim() : "New Message from Pentecost Faith Ministries",
   });
 
   const request = https.request(

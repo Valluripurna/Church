@@ -1,4 +1,4 @@
-/* Pentecostal Faith Ministries — shared site behavior */
+/* Pentecost Faith Ministries — shared site behavior */
 
 document.addEventListener('DOMContentLoaded', function () {
 
