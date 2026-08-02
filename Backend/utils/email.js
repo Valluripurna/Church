@@ -94,4 +94,51 @@ async function sendResetPasswordEmail(to, fullName, token) {
   });
 }
 
-module.exports = { sendInviteEmail, sendResetPasswordEmail, sendMail };
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function contactNotificationHtml({ name, email, phone, message, subject }) {
+  const isPrayer = /prayer/i.test(subject || "");
+  const title = isPrayer ? "New Prayer Request" : "New Contact Message";
+  return `
+    <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;">
+      <h2 style="color:#1a73e8;margin-bottom:8px;">${title}</h2>
+      <p style="color:#666;margin-top:0;">A visitor submitted the website form.</p>
+      <table style="width:100%;border-collapse:collapse;margin:20px 0;">
+        <tr><td style="padding:8px 0;color:#666;width:120px;">Subject</td><td style="padding:8px 0;font-weight:600;">${escapeHtml(subject)}</td></tr>
+        <tr><td style="padding:8px 0;color:#666;">Name</td><td style="padding:8px 0;">${escapeHtml(name)}</td></tr>
+        <tr><td style="padding:8px 0;color:#666;">Email</td><td style="padding:8px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+        <tr><td style="padding:8px 0;color:#666;">Phone</td><td style="padding:8px 0;">${escapeHtml(phone || "—")}</td></tr>
+      </table>
+      <div style="background:#f5f8ff;border-radius:12px;padding:16px;border:1px solid #e3ecff;">
+        <p style="margin:0 0 8px;color:#666;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;">Message</p>
+        <p style="margin:0;white-space:pre-wrap;line-height:1.6;">${escapeHtml(message)}</p>
+      </div>
+    </div>`;
+}
+
+async function sendContactNotificationToAdmins(adminEmails, details) {
+  const isPrayer = /prayer/i.test(details.subject || "");
+  const subject = isPrayer
+    ? `Prayer Request from ${details.name}`
+    : `Contact Form: ${details.subject || "New message"}`;
+
+  return sendMail({
+    to: adminEmails,
+    subject,
+    html: contactNotificationHtml(details),
+  });
+}
+
+module.exports = {
+  sendInviteEmail,
+  sendResetPasswordEmail,
+  sendContactNotificationToAdmins,
+  sendMail,
+};
