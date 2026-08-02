@@ -4,7 +4,7 @@ const { sendContactNotificationToAdmins } = require("../utils/email");
 
 async function submitContact(req, res) {
   try {
-    const { name, email, phone, message, subject } = req.body || {};
+    const { name, email, phone, message, subject, prayerType } = req.body || {};
 
     if (!name || !email || !message) {
       return res.status(400).json({
@@ -21,6 +21,7 @@ async function submitContact(req, res) {
       subject: subject
         ? String(subject).trim()
         : "New Message from Pentecost Faith Ministries",
+      prayerType: prayerType ? String(prayerType).trim() : "",
     };
 
     const db = getDB();
